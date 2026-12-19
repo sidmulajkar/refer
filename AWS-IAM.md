@@ -1,156 +1,157 @@
 
 # ☁️ AWS IAM MASTER HANDBOOK
 
-### From Zero to Professional | DevOps & Platform Engineering Interview Preparation
+### From Zero to Professional | DevOps & Platform Engineering | Startup to Enterprise
 
-<p align="center"> <img src="https://img.shields.io/badge/AWS-IAM-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white"> <img src="https://img.shields.io/badge/DevOps-Platform%20Engineering-2496ED?style=for-the-badge&logo=docker&logoColor=white"> <img src="https://img.shields.io/badge/Level-Beginner%20to%20Advanced-success?style=for-the-badge"> <img src="https://img.shields.io/badge/Focus-Enterprise%20IAM-blueviolet?style=for-the-badge"> </p>
+<p align="center">
+  <img src="https://img.shields.io/badge/AWS-IAM-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" />
+  <img src="https://img.shields.io/badge/DevOps-Platform_Engineering-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+  <img src="https://img.shields.io/badge/Level-Beginner_to_Advanced-success?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Architecture-Multi_Account-blueviolet?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Focus-Enterprise_IAM-red?style=for-the-badge" />
+</p>
 
-<p align="center"> <b>A practical, hands-on AWS IAM learning guide covering enterprise access management, IAM policies, CI/CD security, production troubleshooting and interview preparation.</b> </p>
 
----
+> **The practical AWS IAM guide for engineers who need to design, implement, troubleshoot and explain real-world cloud access architectures.**
 
-## 📌 About This Handbook
+This handbook teaches AWS IAM from fundamentals through advanced enterprise architecture.
 
-This handbook is designed to take you from understanding basic AWS IAM concepts to designing enterprise-grade IAM architectures.
+It deliberately covers different operating models:
 
-It focuses on how IAM is actually used in DevOps and Platform Engineering environments, where hundreds of employees, multiple teams, AWS accounts, applications and deployment pipelines need different levels of access.
+- Micro-startups with engineers performing multiple responsibilities.
+- Growing startups with overlapping DevOps, development and QA responsibilities.
+- Mid-sized organizations with shared infrastructure and application teams.
+- MNCs with centralized identity, platform engineering, security governance and delegated application ownership.
+- Organizations operating multiple AWS accounts and sharing infrastructure, networking, logs, artifacts and data.
+- Hybrid organizations where developers, testers, SREs and DevOps engineers need overlapping but controlled permissions.
 
-### 🎯 What You Will Learn
-
-- IAM users, groups, roles and policies.
-- Writing and understanding IAM JSON policies.
-- Managing multiple users across multiple groups.
-- Designing permissions for different departments.
-- IAM policy evaluation and explicit Deny.
-- Trust policies, AssumeRole and PassRole.
-- Permissions boundaries, SCP and RCP.
-- IAM Identity Center and enterprise SSO.
-- RBAC and ABAC.
-- Cross-account access.
-- GitHub Actions OIDC and Jenkins authentication.
-- IAM for EC2, Lambda, ECS and EKS.
-- Terraform-based IAM management.
-- Production IAM troubleshooting.
-- Enterprise architecture design.
-- Interview questions and real-world scenarios.
-
-### 📊 Learning Roadmap
-
-|Level|Topics|Outcome|
-|---|---|---|
-|🟢 Beginner|IAM fundamentals, users, groups, policies|Understand IAM|
-|🟡 Intermediate|Policy evaluation, conditions, roles|Write IAM policies|
-|🟠 Advanced|Boundaries, SCP, RCP, cross-account|Design secure access|
-|🔴 Professional|CI/CD, enterprise IAM, troubleshooting|Handle production IAM|
-|🏆 Interview Ready|Scenarios, labs, capstone, questions|Explain enterprise architecture|
+**The objective is not to memorize IAM policies. It is to understand how to design access around the actual work people and workloads perform.**
 
 ---
 
 # 📚 TABLE OF CONTENTS
 
-|#|Topic|
-|---|---|
-|01|Understanding AWS IAM|
-|02|IAM Fundamentals|
-|03|Understanding IAM Policy JSON|
-|04|ARNs and AWS Actions|
-|05|Multiple Users and Groups|
-|06|Identity-Based vs Resource-Based Policies|
-|07|Managed Policies vs Inline Policies|
-|08|IAM Policy Evaluation|
-|09|Conditions and Policy Variables|
-|10|IAM Roles and Trust Policies|
-|11|STS and AssumeRole|
-|12|iam:PassRole|
-|13|Permissions Boundaries|
-|14|SCP and RCP|
-|15|IAM Identity Center|
-|16|RBAC and ABAC|
-|17|Cross-Account Access|
-|18|CI/CD IAM|
-|19|EC2, Lambda, ECS and EKS|
-|20|Terraform and CloudFormation|
-|21|IAM Security Best Practices|
-|22|AccessDenied Troubleshooting|
-|23|Top 10 Interview Questions|
-|24|Five Enterprise Production Scenarios|
-|25|Five Hands-On Labs|
-|26|Enterprise Capstone Project|
-|27|Seven-Day Revision Guide|
-|28|One-Page Cheat Sheet|
-|29|Official AWS Documentation|
+|#|Chapter|Level|
+|---|---|---|
+|01|IAM Fundamentals|Beginner|
+|02|Understanding IAM Policy JSON|Beginner|
+|03|ARNs, Actions and Resources|Beginner|
+|04|IAM Users, Groups, Roles and Identity Center|Beginner|
+|05|Flexible Organizational Access Models|Intermediate|
+|06|Designing IAM for Startups|Intermediate|
+|07|Designing IAM for MNCs|Advanced|
+|08|Policy Types and Policy Reuse|Intermediate|
+|09|IAM Policy Evaluation Engine|Advanced|
+|10|Conditions and Policy Variables|Advanced|
+|11|RBAC, ABAC and Hybrid Authorization|Advanced|
+|12|IAM Roles and Trust Policies|Intermediate|
+|13|STS, AssumeRole and PassRole|Advanced|
+|14|Multi-Account AWS Architecture|Advanced|
+|15|Cross-Account Access and Resource Sharing|Advanced|
+|16|Shared Services and Centralized Infrastructure|Advanced|
+|17|Production Access and Just-in-Time Permissions|Advanced|
+|18|Permissions Boundaries|Advanced|
+|19|SCP and RCP|Advanced|
+|20|IAM Identity Center and Enterprise SSO|Advanced|
+|21|CI/CD IAM and OIDC|Advanced|
+|22|EC2, Lambda, ECS and EKS IAM|Advanced|
+|23|Terraform and IAM as Code|Advanced|
+|24|Production Security and Governance|Professional|
+|25|AccessDenied Troubleshooting|Professional|
+|26|Top 20 DevOps Interview Questions|Interview|
+|27|Ten Production Scenarios|Interview|
+|28|Seven Hands-on Labs|Practical|
+|29|Enterprise Capstone Project|Professional|
+|30|Revision Guide|Revision|
+|31|One-Page Cheat Sheet|Revision|
+|32|Official Documentation and Resources|Reference|
 
 ---
 
 # 1. UNDERSTANDING AWS IAM
 
-!AWS IAM
+## 1.1 What is AWS IAM?
 
-## 1.1 What is IAM?
+IAM stands for Identity and Access Management.
 
-IAM stands for **Identity and Access Management**.
+It controls:
 
-It is an AWS service that controls who can access AWS resources and what actions they can perform.
+- Who can access AWS.
+- What resources they can access.
+- What actions they can perform.
+- Under what conditions those actions are permitted.
 
-Imagine an organization with:
+Imagine a company with:
 
-- 30 developers.
-- 10 DevOps engineers.
-- 5 security engineers.
-- 4 database administrators.
-- 5 QA engineers.
+- 15 developers.
+- 4 QA engineers.
+- 3 DevOps engineers.
+- 2 DBAs.
+- 1 security engineer.
 
-All these employees work with different AWS services.
-
-|Employee|Requirement|
-|---|---|
-|Developer|Access development S3 buckets|
-|DevOps|Deploy applications|
-|DBA|Manage RDS databases|
-|Security|Audit AWS resources|
-|QA|Access testing infrastructure|
-|Finance|View billing information|
+They share AWS infrastructure.
 
 Should everyone receive administrator access?
 
-**Absolutely not.**
+No.
 
-IAM allows us to define different permissions for different identities.
+However, should only DevOps engineers be allowed to deploy applications?
 
-## 1.2 The Four Important IAM Questions
+Not necessarily.
 
-Every IAM design should answer:
+A tester might need to deploy a testing build. A developer might need to deploy a feature branch. A DevOps engineer might need to troubleshoot infrastructure but not access application secrets.
 
-1. WHO is accessing AWS?
-2. WHAT AWS resource are they accessing?
-3. WHICH actions can they perform?
-4. UNDER WHAT CONDITIONS is access permitted?
+IAM lets us implement these different requirements.
 
-Example:
+## 1.2 The Four Questions of IAM
 
-A developer can upload files to a development S3 bucket but cannot delete production database resources.
-
-That is IAM authorization in practice.
+|Question|Example|
+|---|---|
+|WHO?|Developer, tester, pipeline, Lambda|
+|WHAT?|S3 bucket, EC2 instance, RDS database|
+|WHICH ACTION?|Read, write, deploy, delete|
+|UNDER WHAT CONDITIONS?|Development only, approved branch, MFA, specific account|
 
 ## 1.3 Authentication vs Authorization
 
 |Authentication|Authorization|
 |---|---|
-|Who are you?|What can you access?|
 |Verifies identity|Determines permissions|
-|Login, SSO, MFA|IAM policies and resource permissions|
+|Who are you?|What can you do?|
+|SSO, credentials, MFA|IAM policies and resource policies|
 
 Example:
 
-An employee signs into AWS using corporate SSO.
+An employee logs into AWS through corporate SSO.
 
-Authentication confirms their identity.
+Authentication verifies their identity.
 
-IAM authorization determines whether they can access EC2, S3, RDS or other services.
+Authorization determines whether they can:
 
-> [!TIP] **Interview question:** What is the difference between authentication and authorization?
-> 
-> Authentication verifies identity. Authorization determines what that verified identity can access and what operations it can perform.
+- Access development.
+- Deploy to staging.
+- Read production logs.
+- Modify production infrastructure.
+
+## 1.4 The Most Important IAM Principle
+
+**Do not design permissions only around job titles. Design them around responsibilities, resources and risk.**
+
+A developer may have:
+
+- Development access.
+- Feature deployment access.
+- Read-only staging access.
+- Temporary production troubleshooting access.
+
+A QA engineer may have:
+
+- Test execution access.
+- Deployment access to testing.
+- CloudWatch log access.
+- Restricted database access.
+
+These are different permission capabilities, not necessarily different departments.
 
 ---
 
@@ -160,20 +161,25 @@ IAM authorization determines whether they can access EC2, S3, RDS or other servi
 
 |Component|Purpose|
 |---|---|
-|IAM User|IAM identity|
+|IAM User|Individual IAM identity|
 |IAM Group|Collection of IAM users|
-|IAM Role|Assumable identity with temporary credentials|
+|IAM Role|Assumable identity|
 |IAM Policy|Defines permissions|
 |Trust Policy|Defines who can assume a role|
 |STS|Issues temporary credentials|
-|Permissions Boundary|Limits maximum identity-based permissions|
-|SCP|Organization-level principal permissions guardrail|
-|RCP|Organization-level resource permissions guardrail|
-|IAM Identity Center|Centralized workforce access management|
+|Permissions Boundary|Limits identity-based permissions|
+|SCP|Organization-level principal guardrail|
+|RCP|Organization-level resource guardrail|
+|IAM Identity Center|Centralized workforce access|
+|Resource Policy|Controls access to an AWS resource|
 
 ## 2.2 IAM User
 
-An IAM user is an identity in an AWS account.
+An IAM user represents an identity inside an AWS account.
+
+Historically, companies created individual IAM users for employees.
+
+For example:
 
 text
 
@@ -183,22 +189,25 @@ AWS ACCOUNT
     +---- john
     +---- david
     +---- mike
+    +---- sarah
 ```
 
-IAM users can have:
+An IAM user can have:
 
-- Console passwords.
+- Console password.
 - Access keys.
-- Directly attached policies.
-- Group memberships.
+- Attached policies.
+- Group membership.
 
-> [!IMPORTANT] Modern AWS workforce access should generally use federation and IAM Identity Center rather than creating permanent IAM users for every employee.
+However, modern workforce access should generally use federation and IAM Identity Center instead of permanent IAM users.
 
-IAM users remain relevant in legacy environments and certain specific use cases.
+IAM users remain relevant for legacy systems and certain specialized requirements.
 
-## 2.3 IAM Group
+## 2.3 IAM Groups
 
-An IAM group is a collection of IAM users.
+IAM groups are collections of IAM users.
+
+Example:
 
 text
 
@@ -210,42 +219,44 @@ DEVELOPERS
     +---- Sarah
 ```
 
-Attach a `DeveloperPolicy` to the group.
-
-All members receive the permissions granted through that group.
-
-### Can one user belong to multiple IAM groups?
-
-**Yes.**
+Attach a policy to the group:
 
 text
 
 ```
-             JOHN
-               |
-       +-------+-------+
-       |       |       |
-  Developers  Project  CloudReadOnly
-              Alpha
+Developers
+    |
+    +---- DeveloperS3Policy
+    +---- DeveloperLogsPolicy
 ```
 
-John receives applicable permissions through all three groups.
+Members receive applicable group permissions.
 
-The permissions granted through identity-based policies are generally additive, subject to applicable restrictions and explicit Deny statements.
+### Can one user belong to multiple groups?
+
+Yes.
+
+text
+
+```
+                 JOHN
+                   |
+       +-----------+-----------+
+       |           |           |
+   Developers   ProjectAlpha  CloudReadOnly
+```
+
+John receives permissions through the applicable policies attached to all three groups.
 
 ### Can IAM groups contain other groups?
 
-**No.**
+No. IAM groups cannot be nested.
 
-IAM groups cannot be nested.
+Also, do not confuse IAM groups with corporate directory groups or IAM Identity Center groups.
 
-Also, IAM Identity Center groups do not support nested groups.
+## 2.4 IAM Roles
 
-Do not confuse these with directory services that may support nested groups.
-
-## 2.4 IAM Role
-
-A role is an identity that trusted principals can assume.
+An IAM role is an identity that trusted principals can assume.
 
 It provides temporary credentials.
 
@@ -258,29 +269,28 @@ flowchart TD
     C --> D[Deploy Application]
 ```
 
-Roles are especially important for:
+Roles are used for:
 
 - EC2.
 - Lambda.
 - ECS.
 - EKS.
-- Jenkins.
 - GitHub Actions.
-- Cross-account deployments.
+- Jenkins.
+- Cross-account deployment.
+- Temporary human access.
 
-## 2.5 Important Distinction
+### User vs Group vs Role
 
-|User|Group|Role|
+|IAM User|IAM Group|IAM Role|
 |---|---|---|
-|Individual IAM identity|Collection of IAM users|Assumable identity|
+|Individual identity|Collection of users|Assumable identity|
 |Can have credentials|Cannot sign in independently|Provides temporary credentials|
-|Can receive policies|Receives policies for members|Has permissions and trust policy|
+|Can receive policies|Policies apply to members|Has trust and permission policies|
 
 ---
 
 # 3. UNDERSTANDING IAM POLICY JSON
-
-!Policy JSON
 
 This is one of the most important interview topics.
 
@@ -306,7 +316,7 @@ json
 }
 ```
 
-## 3.2 Understand Each Element
+## 3.2 Understand Every Element
 
 |Element|Explanation|
 |---|---|
@@ -322,7 +332,7 @@ json
 |NotPrincipal|Principal exclusion in applicable resource policies|
 |Condition|Additional authorization conditions|
 
-> [!NOTE] `Principal` is generally used in resource-based policies, not ordinary identity-based permission policies.
+Important: `Principal` is generally used in resource-based policies and trust policies, not ordinary identity-based permission policies.
 
 ## 3.3 Allow Policy
 
@@ -341,7 +351,9 @@ json
 }
 ```
 
-**Meaning:** Allow reading objects inside `company-data`.
+Meaning:
+
+Allow reading objects inside the company-data bucket.
 
 ## 3.4 Deny Policy
 
@@ -360,11 +372,11 @@ json
 }
 ```
 
-**Meaning:** Deny deletion of objects in the specified bucket.
+Meaning:
+
+Deny deletion of objects in the specified bucket.
 
 ## 3.5 Multiple Statements
-
-You can define multiple statements in a single policy.
 
 json
 
@@ -394,11 +406,11 @@ json
 }
 ```
 
-This is useful when permissions have different requirements.
+Different statements can express different permission requirements.
 
 ---
 
-# 4. UNDERSTANDING ARNs AND AWS ACTIONS
+# 4. ARNs AND AWS ACTIONS
 
 ## 4.1 ARN Structure
 
@@ -424,9 +436,9 @@ arn:aws:iam::111122223333:role/DeploymentRole
 arn:aws:ec2:ap-south-1:111122223333:instance/i-1234567890
 ```
 
-## 4.2 Common IAM Actions
+## 4.2 Common AWS Actions
 
-|Service|Action|Meaning|
+|Service|Action|Purpose|
 |---|---|---|
 |S3|`s3:GetObject`|Read object|
 |S3|`s3:PutObject`|Upload object|
@@ -442,12 +454,11 @@ arn:aws:ec2:ap-south-1:111122223333:instance/i-1234567890
 |STS|`sts:AssumeRole`|Assume role|
 |Secrets Manager|`secretsmanager:GetSecretValue`|Read secret|
 |KMS|`kms:Decrypt`|Decrypt data|
+|CloudWatch Logs|`logs:GetLogEvents`|Read log events|
 
-## 4.3 Important S3 Distinction
+## 4.3 Bucket-Level vs Object-Level ARNs
 
-Bucket-level actions and object-level actions use different ARNs.
-
-**Bucket:**
+Bucket:
 
 text
 
@@ -455,7 +466,7 @@ text
 arn:aws:s3:::company-data
 ```
 
-**Objects:**
+Objects:
 
 text
 
@@ -467,275 +478,652 @@ For example:
 
 - `s3:ListBucket` generally uses the bucket ARN.
 - `s3:GetObject` uses the object ARN.
+- `s3:PutObject` uses the object ARN.
 
-> [!WARNING] A common beginner mistake is using the bucket ARN for every S3 action.
+A common beginner mistake is using the bucket ARN for every S3 action.
+
+Always check the AWS Service Authorization Reference because not every action supports resource-level restrictions.
 
 ---
 
-# 5. DESIGNING IAM FOR MULTIPLE TEAMS
+# 5. FLEXIBLE ORGANIZATIONAL ACCESS MODELS
 
-!Enterprise IAM
+**This is the most important architectural improvement over the previous handbook.**
 
-## 5.1 Example Company
+Real companies do not always have fixed, isolated responsibilities.
 
-Imagine CloudNova, a company with 60 employees.
+A person may perform multiple activities, and several people from different teams may need the same capability.
 
-|Department|Employees|
+## 5.1 Separate People, Responsibilities and Permissions
+
+Consider a company with:
+
+- Developers.
+- QA engineers.
+- DevOps engineers.
+- SRE engineers.
+- Product engineers.
+- DBAs.
+
+A traditional approach:
+
+text
+
+```
+Developer Group -> Developer Policy
+QA Group        -> QA Policy
+DevOps Group    -> DevOps Policy
+```
+
+This becomes restrictive as soon as responsibilities overlap.
+
+A more flexible approach:
+
+mermaid
+
+```
+flowchart TD
+    A[Employee Identity] --> B[Group Membership]
+    A --> C[Project Assignment]
+    A --> D[Temporary Responsibility]
+
+    B --> E[Base Access]
+    C --> F[Project Access]
+    D --> G[Temporary Access]
+
+    E --> H[Effective Permissions]
+    F --> H
+    G --> H
+
+    H --> I[AWS Resources]
+```
+
+The important idea is that one person can receive permissions from multiple independently managed access assignments.
+
+## 5.2 Design Around Capabilities
+
+Instead of creating only job-title policies, create reusable capability policies.
+
+|Capability|Example Permissions|
 |---|---|
-|Developers|25|
-|DevOps|10|
-|Security|5|
-|QA|8|
-|DBA|4|
-|Finance|3|
-|Management|5|
+|ApplicationRead|Read application resources|
+|ApplicationDeploy|Deploy approved application versions|
+|ApplicationLogsRead|Read CloudWatch logs|
+|TestExecution|Invoke test APIs and Lambda functions|
+|TestDataAccess|Access approved test data|
+|InfrastructureRead|Inspect infrastructure|
+|InfrastructureDeploy|Deploy infrastructure changes|
+|DatabaseRead|Read approved database information|
+|ProductionDiagnostics|Inspect production logs and metrics|
+|IncidentResponse|Perform approved incident operations|
 
-AWS accounts:
+These capabilities can be combined according to business requirements.
 
-mermaid
+### Example: Developer
+
+text
 
 ```
-flowchart TD
-    A[CloudNova Organization]
-    A --> B[Management Account]
-    A --> C[Security Account]
-    A --> D[Development Account]
-    A --> E[Testing Account]
-    A --> F[Staging Account]
-    A --> G[Production Account]
+Developer
+   |
+   +---- ApplicationRead
+   +---- ApplicationDeploy-Dev
+   +---- ApplicationLogsRead
+   +---- TestDataAccess
+   +---- InfrastructureRead
 ```
 
-## 5.2 Access Matrix
+### Example: QA Engineer
 
-|Team|Development|Testing|Staging|Production|
+text
+
+```
+QA Engineer
+   |
+   +---- ApplicationRead
+   +---- ApplicationDeploy-Test
+   +---- TestExecution
+   +---- ApplicationLogsRead
+   +---- TestDataAccess
+```
+
+### Example: DevOps Engineer
+
+text
+
+```
+DevOps Engineer
+   |
+   +---- InfrastructureRead
+   +---- InfrastructureDeploy-NonProd
+   +---- ApplicationDeploy
+   +---- DeploymentLogsRead
+   +---- MonitoringAccess
+```
+
+### Example: SRE Engineer
+
+text
+
+```
+SRE Engineer
+   |
+   +---- ProductionDiagnostics
+   +---- MonitoringAccess
+   +---- IncidentResponse
+   +---- InfrastructureRead
+```
+
+Notice that some capabilities overlap.
+
+That is intentional.
+
+## 5.3 Build an Access Matrix
+
+A practical example:
+
+|Capability|Developer|QA|DevOps|SRE|
 |---|---|---|---|---|
-|Developers|Read/Write|Limited|Read-only|No routine access|
-|DevOps|Deploy|Deploy|Deploy|Controlled deployment|
-|Security|Audit|Audit|Audit|Audit|
-|QA|Test access|Test access|Test access|No routine access|
-|DBA|DB administration|DB administration|Restricted DB administration|Controlled DB administration|
-|Finance|Billing|Billing|Billing|Billing|
-|Management|Read-only|Read-only|Read-only|Read-only|
+|Read development logs|Yes|Yes|Yes|Yes|
+|Deploy development|Yes|Limited|Yes|Yes|
+|Deploy testing|Limited|Yes|Yes|Yes|
+|Read staging logs|Yes|Yes|Yes|Yes|
+|Deploy staging|Approved|Approved|Yes|Yes|
+|Read production logs|Temporary|Temporary|Yes|Yes|
+|Restart production service|No routine access|No routine access|Controlled|Controlled|
+|Modify production networking|No|No|Restricted|Restricted|
+|Read production secrets|No routine access|No routine access|No routine access|Approved break-glass process|
+|Modify IAM policies|No|No|Restricted|Restricted|
 
-## 5.3 Traditional IAM Group Architecture
+This is illustrative.
 
-mermaid
+Actual access depends on:
 
-```
-flowchart TD
-    A[AWS ACCOUNT]
-    A --> B[Developers]
-    A --> C[DevOps]
-    A --> D[Security]
-    A --> E[QA]
-    A --> F[Finance]
-    B --> B1[DeveloperPolicy]
-    C --> C1[DevOpsPolicy]
-    D --> D1[SecurityAuditPolicy]
-    E --> E1[QAPolicy]
-    F --> F1[BillingReadPolicy]
-```
+- Application ownership.
+- Risk classification.
+- Compliance requirements.
+- Operational responsibilities.
+- Approval procedures.
+- Separation-of-duties requirements.
 
-## 5.4 Example Developer Policy
+## 5.4 Why This Is Better
 
-json
+Suppose a developer moves from Project Alpha to Project Beta.
 
-```
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "DeveloperS3Access",
-      "Effect": "Allow",
-      "Action": [
-        "s3:GetObject",
-        "s3:PutObject",
-        "s3:ListBucket"
-      ],
-      "Resource": [
-        "arn:aws:s3:::company-dev-data",
-        "arn:aws:s3:::company-dev-data/*"
-      ]
-    }
-  ]
-}
-```
+With capability-based design:
 
-## 5.5 Example Security Read-Only Policy
+1. Remove Project Alpha assignment.
+2. Add Project Beta assignment.
+3. Retain general developer capabilities.
+4. Revoke any temporary access that is no longer needed.
 
-json
+You do not need to rebuild the developer's entire permission model.
 
-```
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "ec2:DescribeInstances",
-        "s3:ListAllMyBuckets",
-        "cloudtrail:DescribeTrails",
-        "cloudtrail:GetTrailStatus"
-      ],
-      "Resource": "*"
-    }
-  ]
-}
-```
+## 5.5 Important Implementation Detail
 
-This is illustrative, not a complete security-audit policy.
+IAM does not automatically understand your company's job responsibilities.
 
-## 5.6 How to Manage Hundreds of Employees
+You implement these access models using combinations of:
 
-Do not manually create hundreds of individual permission policies.
-
-Use:
-
-- Corporate identity provider.
-- IAM Identity Center.
-- Groups.
+- IAM Identity Center groups.
 - Permission sets.
-- Reusable policies.
-- AWS Organizations.
-- Workload roles.
+- Account assignments.
+- IAM roles.
+- Customer-managed policies.
+- ABAC.
+- Session policies.
+- Resource policies.
+- Temporary role assumptions.
 
-This is the more scalable workforce model.
+A capability is an architectural concept. It may be implemented as a separate permission set, a policy attached to a permission set, or a workload role depending on the access requirement.
+
+Do not create hundreds of tiny roles without considering management overhead.
+
+The objective is reusable, understandable permission boundaries.
 
 ---
 
-# 6. IDENTITY-BASED VS RESOURCE-BASED POLICIES
+# 6. DESIGNING IAM FOR STARTUPS
 
-## 6.1 Identity-Based Policy
+Startups need flexibility without building an enterprise bureaucracy.
+
+## 6.1 Micro-Startup: 5–10 Engineers
+
+Imagine a company with:
+
+- 3 full-stack developers.
+- 1 QA engineer.
+- 1 DevOps engineer.
+- 1 technical lead.
+
+The same person may develop, deploy, test and troubleshoot.
+
+A rigid architecture may create unnecessary friction.
+
+### Suggested Starting Architecture
+
+mermaid
+
+```
+flowchart TD
+    A[Corporate Identity]
+    A --> B[IAM Identity Center]
+    B --> C[Engineering Access]
+    B --> D[QA Access]
+    B --> E[Platform Access]
+
+    C --> F[Development Resources]
+    C --> G[Application Logs]
+
+    D --> H[Test Resources]
+    D --> I[Test Deployments]
+
+    E --> J[Infrastructure]
+    E --> K[Deployment Pipeline]
+```
+
+### Account Strategy
+
+A very small startup may begin with:
+
+text
+
+```
+AWS Organization
+    |
+    +---- Management Account
+    |
+    +---- Workload Account
+```
+
+As the company grows, introduce separate development and production accounts.
+
+Do not treat one-account architecture as the permanent target.
+
+Separate accounts provide meaningful security and operational isolation.
+
+## 6.2 Growing Startup: 15–50 Engineers
+
+Now consider:
+
+- 12 developers.
+- 5 QA engineers.
+- 4 DevOps engineers.
+- 2 SRE engineers.
+- 2 DBAs.
+- 1 security engineer.
+
+Different people need overlapping permissions.
+
+Suggested architecture:
+
+mermaid
+
+```
+flowchart TD
+    A[Identity Center]
+    A --> B[Engineering]
+    A --> C[QA]
+    A --> D[Platform]
+    A --> E[Security]
+    A --> F[Database]
+
+    B --> G[Development]
+    B --> H[Feature Deployment]
+
+    C --> I[Testing]
+    C --> J[Test Logs]
+
+    D --> K[Infrastructure]
+    D --> L[Deployment Pipeline]
+
+    E --> M[Audit Access]
+    F --> N[Database Operations]
+```
+
+### Suggested Account Structure
+
+text
+
+```
+AWS Organization
+    |
+    +---- Management
+    |
+    +---- Shared Services
+    |
+    +---- Development
+    |
+    +---- Testing
+    |
+    +---- Production
+```
+
+This is an example, not a mandatory template.
+
+Depending on cost, team size, application isolation and operational maturity, a startup might use:
+
+- One non-production account and one production account.
+- Separate accounts per environment.
+- Separate accounts per application.
+- A shared services account plus workload accounts.
+
+## 6.3 Startup Access Examples
+
+### Example A: Developer Needs Deployment Access
+
+Requirement:
+
+A developer needs to deploy a feature branch to development.
+
+Recommended approach:
+
+1. Authenticate through corporate identity.
+2. Obtain a development permission set.
+3. Use a dedicated development deployment role.
+4. Restrict deployment to approved resources.
+5. Allow required application and deployment operations.
+6. Avoid unrestricted IAM administration.
+
+### Example B: QA Needs Deployment and Logs
+
+Requirement:
+
+A tester must deploy a testing build and inspect logs.
+
+Recommended access:
+
+text
+
+```
+QA
+ |
+ +---- Test Deployment Role
+ |
+ +---- CloudWatch Read Role
+ |
+ +---- Test API Invocation
+ |
+ +---- Test Database Access
+```
+
+Do not assume QA requires only read-only access.
+
+### Example C: Developer Needs Production Diagnostics
+
+Requirement:
+
+A developer is investigating a production defect.
+
+Recommended approach:
+
+- Keep normal production permissions restricted.
+- Provide temporary production log access.
+- Require approval where appropriate.
+- Use an auditable role.
+- Record the reason for access.
+- Remove access automatically when the session expires.
+
+### Example D: DevOps Engineer Needs Infrastructure Access
+
+Requirement:
+
+A DevOps engineer manages ECS and Terraform but should not read application secrets.
+
+Separate:
+
+text
+
+```
+InfrastructureManagementRole
+ApplicationDeploymentRole
+ProductionDiagnosticsRole
+```
+
+Avoid a single all-powerful role when separate roles can reduce risk.
+
+## 6.4 When Should a Startup Introduce More AWS Accounts?
+
+Introduce account separation when:
+
+- Production needs stronger isolation.
+- Teams own independent workloads.
+- Compliance requirements increase.
+- Shared infrastructure needs central ownership.
+- Different environments require different guardrails.
+- Billing and cost ownership need clearer boundaries.
+- Multiple teams deploy independently.
+
+The correct number of accounts depends on isolation and governance requirements, not simply employee count.
+
+---
+
+# 7. DESIGNING IAM FOR MNCS AND LARGE ORGANIZATIONS
+
+A large company may have:
+
+- Hundreds of developers.
+- Multiple product teams.
+- Central platform engineering.
+- Security and compliance teams.
+- Dedicated SRE teams.
+- Multiple AWS accounts.
+- Central networking and logging.
+- External vendors and contractors.
+
+The architecture needs central governance without preventing teams from operating independently.
+
+## 7.1 Recommended High-Level Architecture
+
+mermaid
+
+```
+flowchart TD
+    A[Corporate Identity Provider]
+    A --> B[IAM Identity Center]
+
+    B --> C[Engineering Groups]
+    B --> D[Platform Groups]
+    B --> E[Security Groups]
+    B --> F[QA Groups]
+    B --> G[Operations Groups]
+
+    C --> H[Permission Sets]
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+
+    H --> I[AWS Organizations]
+
+    I --> J[Security OU]
+    I --> K[Infrastructure OU]
+    I --> L[Workloads OU]
+    I --> M[Sandbox OU]
+
+    L --> N[Production Accounts]
+    L --> O[NonProduction Accounts]
+```
+
+## 7.2 Separate Central Governance from Workload Ownership
+
+Central platform/security teams typically own:
+
+- Account provisioning.
+- Identity federation.
+- Organization guardrails.
+- Logging architecture.
+- Security monitoring.
+- Network foundations.
+- Approved role patterns.
+- Policy standards.
+
+Application teams typically own:
+
+- Application deployment.
+- Workload-specific roles.
+- Application resources.
+- Application monitoring.
+- Application-specific data access.
+
+This avoids two extremes:
+
+1. Every developer has unrestricted access.
+2. Every small change requires a central security engineer.
+
+## 7.3 Delegated Administration
+
+For example:
+
+text
+
+```
+Central Platform Team
+       |
+       +---- Creates approved role templates
+       |
+       +---- Defines permission boundaries
+       |
+       +---- Controls organization guardrails
+       |
+       +---- Maintains shared infrastructure
+                   |
+                   v
+            Application Teams
+                   |
+                   +---- Manage workload roles
+                   +---- Deploy applications
+                   +---- Manage approved resources
+```
+
+Delegated IAM administration should be constrained by carefully designed permissions boundaries and restrictions on IAM policy modification, role trust changes and `iam:PassRole`.
+
+## 7.4 MNC Access Architecture
+
+|Team|Normal Access|Elevated Access|
+|---|---|---|
+|Developers|Development and application resources|Approved diagnostics|
+|QA|Testing and test deployments|Staging validation|
+|DevOps|Infrastructure and CI/CD|Controlled production deployment|
+|SRE|Monitoring and operations|Incident response|
+|Security|Audit and security tooling|Approved security remediation|
+|DBA|Database administration|Production database operations|
+|Platform|Shared infrastructure|Organization-approved administration|
+|Finance|Billing and cost reports|Billing administration|
+
+These are capability examples, not universal job-title defaults.
+
+## 7.5 The Key MNC Principle
+
+**Centralize identity and guardrails. Delegate workload operations.**
+
+This provides consistency without making every engineering team dependent on a central access administrator.
+
+---
+
+# 8. POLICY TYPES AND POLICY REUSE
+
+## 8.1 Identity-Based Policies
 
 Attached to:
 
-- IAM user.
-- IAM group.
-- IAM role.
+- IAM users.
+- IAM groups.
+- IAM roles.
 
-Example:
+They define what an identity can do.
 
-A DevOps role can upload artifacts to an S3 bucket.
+## 8.2 Resource-Based Policies
 
-## 6.2 Resource-Based Policy
-
-Attached to a resource.
+Attached to resources.
 
 Examples:
 
-- S3 bucket policy.
-- SQS queue policy.
-- SNS topic policy.
-- KMS key policy.
-- Lambda resource policy.
+- S3 bucket policies.
+- SQS queue policies.
+- SNS topic policies.
+- KMS key policies.
+- Lambda resource policies.
 
-Example:
+They define which principals can access the resource.
 
-An S3 bucket allows a specific external AWS account to read objects.
+## 8.3 Managed Policies vs Inline Policies
 
-## 6.3 Comparison
-
-|Identity-Based|Resource-Based|
-|---|---|
-|Attached to identity|Attached to resource|
-|Defines what identity can access|Defines who can access resource|
-|Principal generally implicit|Principal explicitly specified|
-|Examples: user/role policies|Examples: bucket/key policies|
-
-## 6.4 Cross-Account Example
-
-Account A:
-
-text
-
-```
-111122223333
-```
-
-Account B:
-
-text
-
-```
-444455556666
-```
-
-Account B owns an S3 bucket.
-
-Account A needs access.
-
-The design may involve:
-
-1. An identity policy authorizing the Account A role to access the bucket.
-2. A bucket policy in Account B trusting that role.
-3. Any applicable organization and service-specific controls.
-
-Cross-account access must be authorized appropriately on both sides of the account boundary.
-
----
-
-# 7. MANAGED POLICIES VS INLINE POLICIES
-
-|Policy Type|Explanation|
+|Type|Purpose|
 |---|---|
 |AWS managed|Maintained by AWS|
-|Customer managed|Created and maintained by your company|
-|Inline|Embedded directly in an identity|
+|Customer managed|Created and maintained by your organization|
+|Inline|Embedded directly in one identity|
 
-## AWS Managed Policies
+### Customer-Managed Policies
 
-Example:
-
-`ReadOnlyAccess`
-
-Useful for predefined access, but review their scope before attaching them.
-
-## Customer Managed Policies
-
-Example:
+Examples:
 
 text
 
 ```
-CompanyDeveloperPolicy
-CompanySecurityAuditPolicy
-CompanyDeploymentPolicy
+Company-Application-Logs-Read
+Company-Dev-S3-Access
+Company-Test-Deployment
+Company-Production-Diagnostics
+Company-Approved-PassRole
 ```
 
 Advantages:
 
 - Reusable.
-- Versioned.
 - Centrally maintained.
-- Easier to review.
+- Versioned.
+- Easier to audit.
+- Easier to update consistently.
 
-## Inline Policies
+### Inline Policies
 
-Useful for permissions tightly coupled to one identity.
+Use when a policy is tightly coupled to one identity and does not need reuse.
 
-However, reusable customer-managed policies are generally easier to govern at enterprise scale.
+Do not create an unnecessarily large collection of one-off policies.
+
+## 8.4 Policy Composition Example
+
+A QA engineer could receive:
+
+text
+
+```
+QA Permission Set
+    |
+    +---- CloudWatchLogsRead
+    |
+    +---- TestApplicationInvoke
+    |
+    +---- TestS3ReadWrite
+    |
+    +---- TestDeployment
+```
+
+The deployment capability may be implemented separately from the general QA permissions.
+
+This makes access easier to review and revoke.
 
 ---
 
-# 8. IAM POLICY EVALUATION LOGIC
+# 9. IAM POLICY EVALUATION ENGINE
 
-!Policy Evaluation
+One of the highest-priority interview topics.
 
-This is one of the highest-priority interview topics.
+## 9.1 Basic Rules
 
-## 8.1 Basic Rules
-
-1. Requests are generally implicitly denied by default.
+1. Requests are generally denied by default.
 2. An applicable Allow is required.
 3. An applicable explicit Deny overrides an Allow.
-4. Permissions boundaries can restrict identity-based permissions.
-5. SCPs and RCPs establish organization-level permission limits.
-6. Resource-based policies introduce additional authorization paths.
-7. Session policies can restrict temporary credentials.
+4. Permissions boundaries restrict applicable identity-based permissions.
+5. SCPs and RCPs impose organization-level maximums.
+6. Session policies can restrict temporary credentials.
+7. Resource-based policies can independently grant access, subject to applicable authorization rules.
 
-## 8.2 Example
+## 9.2 Example
 
-**Policy A:**
+Policy A:
 
 json
 
@@ -747,7 +1135,7 @@ json
 }
 ```
 
-**Policy B:**
+Policy B:
 
 json
 
@@ -759,65 +1147,65 @@ json
 }
 ```
 
-**Question:** Can the principal delete S3 objects?
+Question:
 
-**Answer:** No, where the explicit Deny applies.
+Can the principal delete S3 objects?
 
-## 8.3 Union and Intersection
+Answer:
 
-Useful shorthand:
+No, where the explicit Deny applies.
 
-|Policy Combination|General Behavior|
+## 9.3 Union and Intersection
+
+|Combination|General Behavior|
 |---|---|
-|Identity policy + same-account resource policy|Union of applicable grants|
-|Identity policy + permissions boundary|Intersection|
-|Identity policy + session policy|Intersection for session permissions|
-|Identity policy + SCP|Organization-level restriction|
-|Resource + applicable RCP|Resource-side organization restriction|
+|Same-account identity and resource policy|Applicable grants generally combine|
+|Identity policy and permissions boundary|Intersection|
+|Identity policy and session policy|Intersection|
+|Identity policy and SCP|Subject to organization maximum|
+|Resource access and applicable RCP|Subject to resource-side organization maximum|
 
-An explicit Deny overrides an Allow.
+Explicit Deny overrides an Allow.
 
-## 8.4 Important Advanced Exception
+### Important Advanced Exception
 
-Do not memorize the oversimplified statement that every resource-based permission is always restricted by the permissions boundary.
-
-AWS evaluates resource-based policies differently depending on the specified principal.
+Resource-based policy evaluation depends on the principal specified.
 
 For example:
 
-- A resource policy granting to a role ARN is subject to different evaluation behavior than a policy granting directly to a role-session ARN.
-- A same-account resource policy granting directly to a role session can grant permissions that are not limited by an implicit Deny in the identity policy, boundary or session policy.
-- Explicit Deny still matters.
+- A resource policy granting to a role ARN is evaluated differently from one granting directly to a role-session ARN.
+- Same-account resource policies granting directly to a role session can grant permissions that are not limited by certain implicit Denies in identity policies, permissions boundaries or session policies.
+- Explicit Deny remains effective.
 
-> [!IMPORTANT] This is an advanced interview topic. Understand the principal type in the resource policy before explaining the authorization result.
+This is a common advanced interview trap.
 
-## 8.5 AccessDenied Investigation
+Do not say that every resource-based grant is always restricted by every identity-based boundary.
 
-Suppose a user has AdministratorAccess but cannot terminate an EC2 instance.
+## 9.4 AccessDenied Example
+
+A user has AdministratorAccess but cannot terminate an EC2 instance.
 
 Investigate:
 
-1. Actual AWS principal.
+1. Actual caller identity.
 2. Explicit Deny.
 3. SCP.
 4. Permissions boundary.
 5. Session policy.
-6. Resource-specific authorization.
+6. Resource authorization.
 7. Service-specific restrictions.
 
 Do not immediately attach another administrator policy.
 
 ---
 
-# 9. CONDITIONS AND POLICY VARIABLES
+# 10. CONDITIONS AND POLICY VARIABLES
 
-## 9.1 What Is a Condition?
+## 10.1 Conditions
 
-A condition restricts when a policy statement applies.
+A condition restricts when a statement applies.
 
 Example:
-
-Allow access only from a specific source IP.
 
 json
 
@@ -839,25 +1227,56 @@ json
 }
 ```
 
-Use example documentation addresses for testing rather than assuming this IP belongs to your organization.
+This is an illustrative example using a documentation IP range.
 
-## 9.2 Common Condition Keys
+## 10.2 Common Condition Keys
 
-|Condition Key|Purpose|
+|Key|Purpose|
 |---|---|
-|`aws:PrincipalArn`|Identify principal ARN|
+|`aws:PrincipalArn`|Principal ARN|
 |`aws:PrincipalTag`|Principal attributes|
 |`aws:ResourceTag`|Resource attributes|
-|`aws:RequestedRegion`|Requested AWS Region|
+|`aws:RequestedRegion`|Requested Region|
 |`aws:SourceIp`|Source IP|
 |`aws:SourceVpce`|VPC endpoint|
-|`aws:PrincipalOrgID`|Organization ID|
+|`aws:PrincipalOrgID`|AWS Organization ID|
 |`aws:MultiFactorAuthPresent`|MFA context|
 |`iam:PassedToService`|Service receiving a passed role|
+|`aws:RequestTag`|Tags supplied in a request|
 
-Always check whether the relevant condition key is supported for the specific action.
+Always verify whether the key is available for the specific action and resource type.
 
-## 9.3 Policy Variables
+## 10.3 Example: Restricting Deployment by Environment Tag
+
+json
+
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeInstances",
+        "ec2:StartInstances",
+        "ec2:StopInstances"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/Environment": "Dev"
+        }
+      }
+    }
+  ]
+}
+```
+
+Important:
+
+Check service support for resource-level permissions and tag-based authorization. Some actions require `"Resource": "*"` and do not support resource-tag conditions in the way you might expect.
+
+## 10.4 Policy Variables
 
 Example:
 
@@ -879,25 +1298,147 @@ json
 }
 ```
 
-The policy uses the principal's Project tag to determine the resource path.
+The policy uses the principal's Project tag.
 
-This is useful for ABAC.
+If the principal has:
 
-> [!WARNING] Authorization-related tags must be protected against unauthorized modification.
+text
+
+```
+Project = Alpha
+```
+
+The intended object path becomes:
+
+text
+
+```
+company-projects/Alpha/*
+```
+
+Authorization-related tags must be protected against unauthorized modification.
 
 ---
 
-# 10. IAM ROLES AND TRUST POLICIES
+# 11. RBAC, ABAC AND HYBRID AUTHORIZATION
 
-## 10.1 Trust Policy vs Permission Policy
+## 11.1 RBAC
+
+Role-Based Access Control.
+
+Permissions are based on roles.
+
+text
+
+```
+Developer -> Developer capabilities
+QA        -> QA capabilities
+DevOps    -> Deployment capabilities
+DBA       -> Database capabilities
+```
+
+## 11.2 ABAC
+
+Attribute-Based Access Control.
+
+Permissions depend on attributes.
+
+Examples:
+
+- Department.
+- Project.
+- Environment.
+- CostCenter.
+- Application.
+- DataClassification.
+
+Example:
+
+text
+
+```
+John:
+  Department = Engineering
+  Project = Alpha
+  Environment = Dev
+
+David:
+  Department = Engineering
+  Project = Beta
+  Environment = Dev
+```
+
+## 11.3 ABAC Policy Example
+
+json
+
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::company-projects/${aws:PrincipalTag/Project}/*"
+    }
+  ]
+}
+```
+
+## 11.4 Hybrid RBAC + ABAC
+
+This is often a useful enterprise model.
+
+RBAC determines the general capability.
+
+ABAC determines which resources the principal can use.
+
+Example:
+
+text
+
+```
+Developer Permission Set
+        |
+        v
+Can read/write approved project data
+        |
+        v
+Project tag determines scope
+        |
+        +---- Alpha resources
+        +---- Beta resources
+        +---- Gamma resources
+```
+
+### Comparison
+
+|RBAC|ABAC|
+|---|---|
+|Role-based|Attribute-based|
+|Easy to understand|More dynamic|
+|Good for job responsibilities|Good for project ownership|
+|Can create many role variations|Can reduce policy duplication|
+|Explicit assignments|Depends on reliable attributes|
+
+Use a hybrid model where it makes sense.
+
+---
+
+# 12. IAM ROLES AND TRUST POLICIES
+
+## 12.1 Trust Policy vs Permission Policy
 
 |Trust Policy|Permission Policy|
 |---|---|
-|WHO can assume the role?|WHAT can the role do?|
+|Who can assume the role?|What can the role do?|
 |Defines trusted principal|Defines allowed actions|
-|Attached to role as trust relationship|Attached as role permissions|
+|Attached as role trust relationship|Attached as role permissions|
 
-## 10.2 EC2 Trust Policy
+## 12.2 EC2 Trust Policy
 
 json
 
@@ -916,7 +1457,7 @@ json
 }
 ```
 
-## 10.3 Lambda Trust Policy
+## 12.3 Lambda Trust Policy
 
 json
 
@@ -935,7 +1476,7 @@ json
 }
 ```
 
-## 10.4 ECS Task Trust Policy
+## 12.4 ECS Trust Policy
 
 json
 
@@ -954,31 +1495,30 @@ json
 }
 ```
 
-## 10.5 Why Trust Policies Matter
+## 12.5 Why Trust Policies Matter
 
-A role may have very powerful permissions.
+A role can have powerful permissions.
 
-If an unauthorized principal can assume it, the role becomes a security risk.
+If an unauthorized principal can assume it, those permissions may be exposed.
 
-Always review:
+Always inspect:
 
 - Principal.
 - Action.
-- Condition.
+- Conditions.
 - External account access.
 - OIDC subject.
 - Audience.
+- Source identity.
 - MFA requirements where appropriate.
 
 ---
 
-# 11. STS AND ASSUMEROLE
+# 13. STS, ASSUMEROLE AND PASSROLE
 
-STS stands for **Security Token Service**.
+## 13.1 STS
 
-It provides temporary security credentials.
-
-## 11.1 Architecture
+AWS Security Token Service provides temporary credentials.
 
 mermaid
 
@@ -991,7 +1531,7 @@ flowchart TD
     E --> F[Role Permissions]
 ```
 
-## 11.2 AWS CLI Example
+## 13.2 AWS CLI Example
 
 bash
 
@@ -1001,7 +1541,7 @@ aws sts assume-role \
   --role-session-name DevOpsSession
 ```
 
-## 11.3 Check Caller Identity
+Check identity:
 
 bash
 
@@ -1009,31 +1549,21 @@ bash
 aws sts get-caller-identity
 ```
 
-This is one of the first commands to run when troubleshooting a deployment pipeline.
+## 13.3 AssumeRole vs PassRole
 
-## 11.4 Why Temporary Credentials?
+|Action|Meaning|
+|---|---|
+|`sts:AssumeRole`|Obtain temporary credentials|
+|`iam:PassRole`|Authorize passing a role to a service|
+|`iam:CreateRole`|Create a role|
 
-- Shorter credential lifetime.
-- Reduced exposure from static secrets.
-- Easier role-based access management.
-- Better federation.
-- Better auditability.
+### PassRole Example
 
----
-
-# 12. IAM:PASSROLE
-
-!PassRole
-
-This is particularly important for DevOps interviews.
-
-Suppose a deployment pipeline creates a Lambda function.
+Suppose a pipeline creates a Lambda function.
 
 The Lambda function needs an execution role.
 
-The deployment principal needs authorization to pass the approved role to Lambda.
-
-Example:
+The deployment principal must be authorized to pass that role to Lambda.
 
 json
 
@@ -1055,37 +1585,535 @@ json
 }
 ```
 
-Remember:
+`iam:PassRole` does not directly assume a role.
 
-|Action|Meaning|
-|---|---|
-|`sts:AssumeRole`|Obtain temporary credentials|
-|`iam:PassRole`|Pass role to AWS service|
-|`iam:CreateRole`|Create a role|
-
-`iam:PassRole` is not an API that directly assumes a role.
-
-A deployment may require additional permissions to create or update the relevant service resource.
+The deployment principal may also need permissions to create or update the Lambda function.
 
 ---
 
-# 13. PERMISSIONS BOUNDARIES
+# 14. MULTI-ACCOUNT AWS ARCHITECTURE
 
-A permissions boundary defines the maximum permissions that applicable identity-based policies can grant to an IAM user or role.
+A major change in modern AWS architecture is the use of multiple AWS accounts for isolation, ownership and governance.
 
-## Example Architecture
+## 14.1 Why Multiple Accounts?
+
+An AWS account provides an important security and operational boundary.
+
+Organizations use separate accounts for:
+
+- Production.
+- Non-production.
+- Security.
+- Logging.
+- Networking.
+- Shared services.
+- Individual workloads.
+- Experimental environments.
+
+AWS recommends scaling workloads through multiple accounts managed by AWS Organizations.
+
+## 14.2 Example Architecture
 
 mermaid
 
 ```
 flowchart TD
-    A[Developer] --> B[Create Development Role]
-    B --> C[Attach Identity Policy]
-    C --> D[Permissions Boundary]
-    D --> E[Maximum Identity Permissions]
+    A[AWS Organization]
+    A --> B[Management Account]
+    A --> C[Security OU]
+    A --> D[Infrastructure OU]
+    A --> E[Workloads OU]
+    A --> F[Sandbox OU]
+
+    C --> G[Security Account]
+    C --> H[Log Archive Account]
+
+    D --> I[Network Account]
+    D --> J[Shared Services Account]
+
+    E --> K[Development Account]
+    E --> L[Testing Account]
+    E --> M[Staging Account]
+    E --> N[Production Account]
 ```
 
-## Example Boundary
+Not every company needs every account.
+
+Start with meaningful isolation boundaries and expand as requirements grow.
+
+## 14.3 Different Account Organization Patterns
+
+### Pattern A: Environment-Based
+
+text
+
+```
+AWS Organization
+    |
+    +---- Development
+    +---- Testing
+    +---- Staging
+    +---- Production
+```
+
+Useful when the same applications move through clearly separated environments.
+
+### Pattern B: Application-Based
+
+text
+
+```
+AWS Organization
+    |
+    +---- Application Alpha
+    |       |
+    |       +---- Development
+    |       +---- Production
+    |
+    +---- Application Beta
+            |
+            +---- Development
+            +---- Production
+```
+
+Useful when different applications have separate owners, budgets or risk requirements.
+
+### Pattern C: Team-Based
+
+text
+
+```
+AWS Organization
+    |
+    +---- Payments Team
+    +---- Platform Team
+    +---- Analytics Team
+    +---- Customer Experience Team
+```
+
+Useful when ownership and isolation are strongly aligned with teams.
+
+### Pattern D: Hybrid
+
+text
+
+```
+AWS Organization
+    |
+    +---- Security
+    +---- Infrastructure
+    +---- Shared Services
+    |
+    +---- Workloads
+            |
+            +---- Payments
+            |       +---- NonProd
+            |       +---- Prod
+            |
+            +---- Customer Platform
+                    +---- NonProd
+                    +---- Prod
+```
+
+This is often a useful model for growing organizations.
+
+## 14.4 How to Choose?
+
+|Requirement|Suitable Pattern|
+|---|---|
+|Small startup|Development and production separation|
+|Multiple independent products|Application-based|
+|Strong team ownership|Team-based|
+|Large enterprise|Hybrid|
+|Strict production isolation|Separate production accounts|
+|Centralized infrastructure|Shared services and infrastructure accounts|
+
+The account design should follow workload ownership, security boundaries, cost allocation and operational requirements.
+
+## 14.5 Organizations and OUs
+
+An OU is an organizational grouping of AWS accounts.
+
+Example:
+
+text
+
+```
+Organization
+    |
+    +---- Security OU
+    |
+    +---- Infrastructure OU
+    |
+    +---- Workloads OU
+    |       |
+    |       +---- Production OU
+    |       +---- NonProduction OU
+    |
+    +---- Sandbox OU
+```
+
+OUs help apply consistent organizational policies.
+
+They do not automatically create IAM permissions for employees.
+
+---
+
+# 15. CROSS-ACCOUNT ACCESS AND RESOURCE SHARING
+
+This is essential for real DevOps and Platform Engineering interviews.
+
+## 15.1 Why Cross-Account Access?
+
+Imagine:
+
+text
+
+```
+Account A: Development
+Account B: Production
+Account C: Shared Services
+Account D: Security
+```
+
+A deployment pipeline in Account C needs to deploy into Account B.
+
+A developer in Account A needs to read shared artifacts in Account C.
+
+A security engineer needs to inspect logs in Account D.
+
+These are different access patterns.
+
+## 15.2 Cross-Account Role Architecture
+
+mermaid
+
+```
+flowchart LR
+    subgraph A[Account A - Pipeline]
+        B[Pipeline Role]
+    end
+
+    subgraph C[Account B - Production]
+        D[Production Deployment Role]
+        E[Application Resources]
+    end
+
+    B -->|AssumeRole| D
+    D --> E
+```
+
+Implementation:
+
+1. Create the target role in Account B.
+2. Configure its trust policy.
+3. Allow the source principal to assume it.
+4. Grant `sts:AssumeRole` in Account A.
+5. Attach required deployment permissions to the target role.
+6. Check organization restrictions.
+7. Test the assumed identity.
+
+## 15.3 Target Role Trust Policy
+
+json
+
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::111122223333:role/CentralPipelineRole"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+```
+
+Account A also needs permission to call `sts:AssumeRole` on the target role.
+
+Trust and permission are separate requirements.
+
+## 15.4 Three Important Resource-Sharing Methods
+
+|Method|Best Use|
+|---|---|
+|AssumeRole|Accessing resources through another account's role|
+|Resource-based policy|Directly granting access to a supported resource|
+|AWS RAM|Sharing supported AWS resources across accounts|
+
+### Example A: S3 Bucket Sharing
+
+An S3 bucket belongs to Account B.
+
+Account A needs access.
+
+Possible design:
+
+- Identity policy in Account A.
+- Bucket policy in Account B.
+- Appropriate KMS permissions if encrypted with a customer-managed key.
+- Organization and endpoint restrictions where applicable.
+
+### Example B: AWS RAM
+
+Use AWS Resource Access Manager for supported shared resources such as:
+
+- VPC subnets.
+- Transit Gateway resources.
+- Certain network and infrastructure resources.
+- Supported resource types across accounts.
+
+AWS RAM is not a universal replacement for IAM role assumption or resource policies.
+
+### Example C: Cross-Account Deployment
+
+Use AssumeRole when the target account should retain ownership of its deployment permissions.
+
+This provides a clear security boundary.
+
+## 15.5 Cross-Account Interview Explanation
+
+"I would create a dedicated role in each target account, establish a trust relationship with the central deployment role, grant only the required AssumeRole permissions in the source account, and attach environment-specific deployment permissions to each target role. I would validate SCPs, resource policies, KMS permissions and CloudTrail events."
+
+---
+
+# 16. SHARED SERVICES AND CENTRALIZED INFRASTRUCTURE
+
+Organizations frequently share resources between AWS accounts.
+
+This must be treated as an important part of IAM design.
+
+## 16.1 Common Shared Services
+
+|Shared Resource|Why It Is Shared|
+|---|---|
+|Networking|Centralized connectivity|
+|Transit Gateway|Inter-account network routing|
+|DNS|Shared name resolution|
+|Container registry|Shared application images|
+|Artifact repository|Central build artifacts|
+|Logging|Central audit and operational visibility|
+|Monitoring|Shared observability|
+|Security tooling|Central security operations|
+|CI/CD|Central deployment platform|
+|Data platform|Shared datasets and analytics|
+
+## 16.2 Example Architecture
+
+mermaid
+
+```
+flowchart TD
+    A[AWS Organization]
+
+    A --> B[Shared Services Account]
+    A --> C[Development Account]
+    A --> D[Testing Account]
+    A --> E[Production Account]
+    A --> F[Security Account]
+
+    B --> G[Central ECR]
+    B --> H[Artifact Storage]
+    B --> I[Shared Networking]
+    B --> J[Shared CI/CD]
+
+    C --> K[Development Workloads]
+    D --> L[Testing Workloads]
+    E --> M[Production Workloads]
+
+    F --> N[Security Monitoring]
+```
+
+## 16.3 Central ECR Example
+
+A central account owns an ECR repository.
+
+Production account needs to pull an image.
+
+Required considerations:
+
+1. ECR repository policy.
+2. Appropriate identity permissions.
+3. ECR authentication.
+4. Cross-account repository access.
+5. KMS permissions if applicable.
+6. Network connectivity.
+7. Deployment role permissions.
+
+Do not assume that allowing `ecr:Pull` in the consumer account automatically authorizes every cross-account repository operation.
+
+## 16.4 Centralized Logging
+
+mermaid
+
+```
+flowchart TD
+    A[Development]
+    B[Testing]
+    C[Staging]
+    D[Production]
+
+    A --> E[Central Log Archive]
+    B --> E
+    C --> E
+    D --> E
+
+    E --> F[Security Team]
+    E --> G[Operations Team]
+    E --> H[Auditing]
+```
+
+Access can be separated:
+
+|Team|Log Permissions|
+|---|---|
+|Developer|Application-specific logs|
+|QA|Test application logs|
+|DevOps|Deployment logs|
+|SRE|Operational logs|
+|Security|Audit and security logs|
+
+A centralized logging account should not mean every employee gets access to every log.
+
+Logs can contain sensitive information.
+
+Use resource-level access, separate log groups, account boundaries and data classification.
+
+## 16.5 AWS RAM vs Resource Policy vs AssumeRole
+
+|Situation|Recommended Starting Point|
+|---|---|
+|Share supported network resources|AWS RAM|
+|Share an S3 bucket|Bucket policy and identity policy|
+|Deploy into another account|AssumeRole|
+|Central CI/CD access|Federated role plus cross-account roles|
+|Read central logs|Resource policy or controlled cross-account role|
+|Share supported infrastructure resources|AWS RAM|
+
+Always check the specific AWS service's sharing capabilities.
+
+---
+
+# 17. PRODUCTION ACCESS AND JUST-IN-TIME PERMISSIONS
+
+Production access is not always a simple Yes or No.
+
+People sometimes need controlled access for legitimate operational reasons.
+
+Examples:
+
+- Developer investigating a defect.
+- QA validating a release.
+- DevOps deploying an approved change.
+- SRE responding to an incident.
+- DBA investigating a database issue.
+
+## 17.1 Normal vs Elevated Access
+
+|Normal Access|Elevated Access|
+|---|---|
+|Routine development|Production troubleshooting|
+|Standard logs|Sensitive production logs|
+|Test deployment|Production deployment|
+|Development database|Production database|
+|Read-only infrastructure|Approved operational changes|
+
+## 17.2 Just-in-Time Access Workflow
+
+mermaid
+
+```
+flowchart TD
+    A[Engineer Requests Access]
+    A --> B[Reason and Scope]
+    B --> C[Approval]
+    C --> D[Temporary Role Assignment]
+    D --> E[Short-Lived Credentials]
+    E --> F[Perform Approved Task]
+    F --> G[Session Expires]
+    G --> H[Audit Review]
+```
+
+## 17.3 Example: Developer Needs Production Logs
+
+Recommended access:
+
+text
+
+```
+Developer
+    |
+    +---- Normal Development Access
+    |
+    +---- Request Production Diagnostics
+              |
+              +---- Approval
+              |
+              +---- Temporary Role
+              |
+              +---- Specific Log Groups
+              |
+              +---- Session Expiration
+```
+
+Do not grant production administrator access just to read logs.
+
+## 17.4 Example: QA Needs Staging Deployment
+
+Recommended permissions:
+
+- Read staging resources.
+- Update approved ECS service.
+- Register approved task definition.
+- Pass approved task and execution roles.
+- Read deployment logs.
+- Invoke test APIs.
+
+Restrict unrelated infrastructure operations.
+
+## 17.5 Break-Glass Access
+
+For exceptional emergencies:
+
+- Maintain a separate emergency access procedure.
+- Require strong authentication.
+- Alert security teams.
+- Log all activities.
+- Restrict access duration.
+- Review every use.
+- Rotate or revoke affected credentials as appropriate.
+
+Break-glass access should not become the normal deployment workflow.
+
+---
+
+# 18. PERMISSIONS BOUNDARIES
+
+A permissions boundary defines the maximum permissions that applicable identity-based policies can grant to an IAM user or role.
+
+## 18.1 Example
+
+A developer is allowed to create a workload role.
+
+The developer must not create a role with unrestricted administrative access.
+
+Apply an approved permissions boundary.
+
+mermaid
+
+```
+flowchart TD
+    A[Developer]
+    A --> B[Create Workload Role]
+    B --> C[Attach Identity Policy]
+    C --> D[Apply Permissions Boundary]
+    D --> E[Effective Identity Permissions]
+```
+
+## 18.2 Example Boundary
 
 json
 
@@ -1107,29 +2135,31 @@ json
 }
 ```
 
-This is illustrative only.
+Illustrative only.
 
-A production boundary must cover the intended services and authorization paths, and must be protected from unauthorized modification.
+A production boundary must cover the intended actions and must itself be protected.
 
-## Why Companies Use Boundaries
+## 18.3 Why Companies Use Boundaries
 
 - Delegated IAM administration.
 - Developer-created workload roles.
-- Preventing excessive permissions.
-- Enforcing approved role templates.
-- Limiting privilege escalation opportunities.
+- Controlled self-service infrastructure.
+- Preventing excessive identity-based permissions.
+- Standardized workload role patterns.
 
-> [!IMPORTANT] A boundary does not grant permissions by itself.
+**Important:** A permissions boundary does not grant permissions by itself.
+
+It also does not universally constrain permissions granted through resource-based policies.
 
 ---
 
-# 14. AWS ORGANIZATIONS – SCP AND RCP
+# 19. SCP AND RCP
 
-## 14.1 SCP
+## 19.1 Service Control Policy
 
-Service Control Policy.
+An SCP defines maximum permissions for principals in governed AWS Organization accounts.
 
-Establishes maximum permissions available to principals in governed AWS Organization accounts.
+Example:
 
 mermaid
 
@@ -1139,312 +2169,186 @@ flowchart TD
     A --> B[Development OU]
     A --> C[Production OU]
     A --> D[Security OU]
+
     B --> E[Dev Account]
     C --> F[Prod Account]
-    D --> G[Audit Account]
+    D --> G[Security Account]
 ```
 
-Possible use cases:
+Use cases:
 
-- Restricting Regions.
-- Preventing disabling security controls.
-- Restricting unauthorized services.
-- Preventing certain account-level operations.
+- Region restrictions.
+- Restricting dangerous account operations.
+- Preventing disabling security services.
+- Blocking unapproved services.
 - Establishing organization-wide guardrails.
 
 SCPs do not grant permissions.
 
-They also do not restrict the management account in the same way as member accounts.
+The organization management account is not restricted by SCPs in the same way as member accounts.
 
-## 14.2 RCP
+## 19.2 Resource Control Policy
 
-Resource Control Policy.
-
-Establishes organization-level maximum permissions for supported resources.
+An RCP defines organization-level maximum permissions for supported resources.
 
 |SCP|RCP|
 |---|---|
 |Principal-focused|Resource-focused|
-|Restricts what principals can do|Restricts access to protected resources|
+|Restricts principal permissions|Restricts access to protected resources|
 |Applied through Organizations|Applied through Organizations|
 
-RCPs affect resources in member accounts subject to their scope and supported-service behavior.
+RCP coverage is service-dependent.
 
-They do not apply to every AWS resource or every authorization path. Consult current AWS service coverage.
+Do not assume every AWS resource or every authorization path is covered.
 
-## 14.3 Interview Scenario
+## 19.3 Example Interview Scenario
 
-A user has an IAM policy allowing an action but still gets AccessDenied.
+A user has an IAM policy allowing an action but receives AccessDenied.
 
-Could SCP be responsible?
+Possible causes:
 
-**Yes.**
+- Explicit Deny.
+- SCP.
+- RCP.
+- Permissions boundary.
+- Resource policy.
+- Session policy.
 
-Could RCP be responsible?
-
-**Yes, depending on the resource and applicable policy support.**
-
-Could a permissions boundary be responsible?
-
-**Yes.**
-
-Investigate the actual request context.
+The correct investigation depends on the action, resource and principal.
 
 ---
 
-# 15. IAM IDENTITY CENTER AND ENTERPRISE SSO
+# 20. IAM IDENTITY CENTER AND ENTERPRISE SSO
 
-!Enterprise SSO
+IAM Identity Center is a key component of modern workforce access management.
 
-This is the preferred area to understand when discussing modern enterprise workforce access.
+## 20.1 Why Use It?
 
-## 15.1 Why Companies Use It
+Imagine:
 
-Imagine 500 employees and 30 AWS accounts.
+- 500 employees.
+- 30 AWS accounts.
+- Multiple teams.
+- Multiple environments.
 
-Manually creating users in every account is difficult to maintain.
+Creating IAM users in every account is difficult to maintain.
 
-IAM Identity Center centralizes workforce access management.
+IAM Identity Center centralizes workforce access.
 
-## 15.2 Architecture
+## 20.2 Architecture
 
 mermaid
 
 ```
 flowchart TD
-    A[Corporate Identity Provider]
+    A[Corporate IdP]
     A --> B[IAM Identity Center]
-    B --> C[User Groups]
+    B --> C[Groups]
     C --> D[Permission Sets]
+
     D --> E[Development Account]
-    D --> F[Staging Account]
+    D --> F[Testing Account]
     D --> G[Production Account]
-    E --> H[Developer Role]
-    F --> I[DevOps Role]
-    G --> J[ReadOnly Role]
+    D --> H[Shared Services Account]
+
+    E --> I[Developer Role]
+    F --> J[QA Role]
+    G --> K[Production Deployment Role]
 ```
 
-## 15.3 Example Groups
+## 20.3 Groups
 
 text
 
 ```
-Developers
-DevOps
-Security
+Engineering
 QA
-DBA
+DevOps
+SRE
+Security
+Database
 Finance
-Management
+Platform
 ```
 
-## 15.4 Example Permission Sets
+## 20.4 Permission Sets
 
 text
 
 ```
 Developer
-DevOpsDeployment
-SecurityAudit
-DatabaseAdministrator
-ReadOnly
-BillingReadOnly
-ProductionSupport
+QA-Engineer
+Application-Deployment
+Infrastructure-ReadOnly
+Production-Diagnostics
+Security-Audit
+Database-Operations
+Billing-ReadOnly
 ```
 
-## 15.5 How Permission Sets Work
+## 20.5 How Permission Sets Work
 
-A permission set is a template defining AWS account access.
+A permission set defines access to an AWS account.
 
-When assigned to a user or group in an account, IAM Identity Center provisions corresponding IAM roles in that account.
+When assigned to a user or group, IAM Identity Center provisions corresponding IAM roles in the target account.
 
-AWS manages those roles.
+A permission set can contain:
 
-## 15.6 Example Assignments
+- AWS managed policies.
+- Customer-managed policies.
+- Inline policies.
+- Permissions boundaries where supported by the configuration.
+
+A user can receive multiple permission sets.
+
+## 20.6 Example Assignments
 
 |Group|Permission Set|Account|
 |---|---|---|
-|Developers|Developer|Development|
-|Developers|ReadOnly|Testing|
+|Engineering|Developer|Development|
+|Engineering|ReadOnly|Testing|
+|QA|QA-Engineer|Testing|
+|QA|Production-Diagnostics|Production, controlled|
 |DevOps|Deployment|Development|
 |DevOps|Deployment|Staging|
-|DevOps|ProductionDeployment|Production|
-|Security|SecurityAudit|All appropriate accounts|
-|Finance|BillingReadOnly|Management|
+|DevOps|Production-Deployment|Production|
+|Security|Security-Audit|Appropriate accounts|
+|Finance|Billing-ReadOnly|Appropriate billing accounts|
 
-## 15.7 Important Distinction
+## 20.7 Important Distinction
 
-IAM Identity Center groups and IAM groups are different.
+IAM Identity Center groups are different from IAM groups.
 
-**IAM groups:**
-
-- Contain IAM users.
-- Are account-level IAM constructs.
-
-**Identity Center groups:**
-
-- Represent workforce users.
-- Can be connected to an external identity source.
-- Are used for centralized account and application assignments.
-- Do not support nested groups.
-
----
-
-# 16. RBAC AND ABAC
-
-## 16.1 RBAC
-
-Role-Based Access Control.
-
-Permissions are based on job responsibilities.
-
-text
-
-```
-Developer -> Developer permissions
-DevOps     -> Deployment permissions
-DBA        -> Database permissions
-Security   -> Audit permissions
-```
-
-## 16.2 ABAC
-
-Attribute-Based Access Control.
-
-Permissions depend on attributes such as:
-
-- Department.
-- Project.
-- Environment.
-- CostCenter.
-- Application.
-
-Example:
-
-text
-
-```
-John:
-Department=Engineering
-Project=Alpha
-Environment=Dev
-
-David:
-Department=Engineering
-Project=Beta
-Environment=Dev
-```
-
-Policy:
-
-json
-
-```
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "s3:GetObject",
-        "s3:PutObject"
-      ],
-      "Resource": "arn:aws:s3:::company-projects/${aws:PrincipalTag/Project}/*"
-    }
-  ]
-}
-```
-
-## 16.3 RBAC vs ABAC
-
-|RBAC|ABAC|
+|IAM Groups|Identity Center Groups|
 |---|---|
-|Based on roles|Based on attributes|
-|Simple to understand|Flexible|
-|Good for job-based access|Good for dynamic project access|
-|May create many roles|Can reduce policy duplication|
-
-Enterprise environments often combine both.
+|Contain IAM users|Represent workforce identities|
+|Account-level construct|Centralized workforce construct|
+|Attach IAM policies|Used in account and application assignments|
+|Not nested|Not nested|
 
 ---
 
-# 17. CROSS-ACCOUNT ACCESS
+# 21. CI/CD IAM AND OIDC
 
-Example:
+CI/CD IAM is essential for DevOps interviews.
 
-mermaid
-
-```
-flowchart LR
-    subgraph A[ACCOUNT A - Development]
-        B[Developer]
-        C[CentralPipelineRole]
-    end
-    subgraph D[ACCOUNT B - Production]
-        E[DeploymentRole]
-        F[Production Resources]
-    end
-    B --> C
-    C -->|AssumeRole| E
-    E --> F
-```
-
-Implementation:
-
-1. Create a target role in Account B.
-2. Configure its trust policy.
-3. Allow the appropriate Account A principal to assume it.
-4. Grant `sts:AssumeRole` authorization in Account A.
-5. Attach deployment permissions to the target role.
-6. Validate SCPs and other applicable restrictions.
-7. Test the role assumption.
-
-## Example Target Role Trust Policy
-
-json
-
-```
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": {
-        "AWS": "arn:aws:iam::111122223333:role/CentralPipelineRole"
-      },
-      "Action": "sts:AssumeRole"
-    }
-  ]
-}
-```
-
-The source role also needs permission to call `sts:AssumeRole` on the target role.
-
-Trust and permissions are separate.
-
----
-
-# 18. IAM FOR CI/CD PIPELINES
-
-!CI/CD
-
-## 18.1 Why Pipelines Need IAM
+## 21.1 Why Does a Pipeline Need IAM?
 
 A pipeline may need to:
 
 - Pull source code.
 - Build Docker images.
-- Push to ECR.
+- Push images to ECR.
 - Deploy ECS services.
-- Deploy Lambda functions.
+- Deploy Lambda.
 - Create CloudFormation stacks.
-- Access approved deployment secrets.
+- Read approved deployment secrets.
 
-The pipeline needs its own identity.
+The pipeline requires an identity.
 
-Avoid using an employee's permanent AWS access keys.
+Avoid using permanent employee credentials.
 
-## 18.2 Recommended Architecture
+## 21.2 Recommended Architecture
 
 mermaid
 
@@ -1455,11 +2359,11 @@ flowchart TD
     B --> C[OIDC Token]
     C --> D[AWS STS]
     D --> E[Deployment Role]
-    E --> F[ECR - Push Image]
-    E --> G[ECS - Update Service]
+    E --> F[ECR]
+    E --> G[ECS]
 ```
 
-## 18.3 GitHub OIDC Trust Policy
+## 21.3 GitHub OIDC Trust Policy
 
 json
 
@@ -1486,11 +2390,11 @@ json
 }
 ```
 
-The OIDC provider must already exist.
+The OIDC provider must exist.
 
-Restrict the subject to the intended repository and branch or environment.
+The trust relationship should be restricted to the intended repository, branch or protected deployment environment.
 
-## 18.4 GitHub Actions Workflow
+## 21.4 GitHub Actions Workflow
 
 yaml
 
@@ -1520,42 +2424,57 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ap-south-1
 
-      - name: Verify AWS identity
+      - name: Verify identity
         run: aws sts get-caller-identity
 ```
 
-Production recommendation:
+Production recommendations:
 
-Pin third-party actions to reviewed commit SHAs and use protected deployment environments.
+- Pin third-party actions to reviewed commit SHAs.
+- Protect deployment environments.
+- Restrict branch access.
+- Use dedicated roles per environment.
+- Avoid giving the build role production administration.
 
-## 18.5 Why OIDC?
+## 21.5 Cross-Account Pipeline
 
-|Static Access Keys|OIDC|
-|---|---|
-|Long-lived|Temporary|
-|Require rotation|Issued dynamically|
-|Risk of exposure|No static AWS secret needed|
-|Harder to govern|Federated trust|
-|Legacy approach|Preferred modern approach|
+mermaid
 
-## 18.6 Jenkins
+```
+flowchart TD
+    A[GitHub Actions]
+    A --> B[OIDC]
+    B --> C[Central Deployment Role]
+    C --> D[AssumeRole]
+    D --> E[Development Deployment Role]
+    C --> F[AssumeRole]
+    F --> G[Staging Deployment Role]
+    C --> H[AssumeRole]
+    H --> I[Production Deployment Role]
+```
 
-Jenkins can use:
+Different target roles should have different permissions.
 
-- An EC2 instance profile if running on EC2.
-- A dedicated workload role.
-- OIDC federation where supported.
+Production deployment should have appropriate approval and audit controls.
+
+## 21.6 Jenkins
+
+Possible authentication models:
+
+- EC2 instance profile.
+- Dedicated workload role.
+- Federated authentication.
 - Cross-account AssumeRole.
 
-Do not distribute permanent AWS keys to every Jenkins agent.
+Do not distribute permanent AWS access keys to every Jenkins agent.
 
 ---
 
-# 19. IAM FOR EC2, LAMBDA, ECS AND EKS
+# 22. IAM FOR EC2, LAMBDA, ECS AND EKS
 
-## 19.1 EC2
+## 22.1 EC2
 
-Use an instance profile associated with an IAM role.
+Use an IAM role associated through an instance profile.
 
 mermaid
 
@@ -1565,7 +2484,6 @@ flowchart TD
     A --> B[Instance Profile]
     B --> C[IAM Role]
     C --> D[S3 Permissions]
-    D --> E[S3]
 ```
 
 Verify:
@@ -1576,9 +2494,9 @@ bash
 aws sts get-caller-identity
 ```
 
-Avoid storing permanent AWS access keys on instances.
+Avoid permanent access keys on instances.
 
-## 19.2 Lambda
+## 22.2 Lambda
 
 Lambda uses an execution role.
 
@@ -1592,25 +2510,25 @@ Typical permissions:
 
 The Lambda service must be trusted by the execution role.
 
-## 19.3 ECS
+## 22.3 ECS
 
-Understand three role types.
+Understand three important roles.
 
 |Role|Responsibility|
 |---|---|
 |Task execution role|ECS agent operations, including image pulls and log delivery|
 |Task role|Permissions used by application code|
-|Container instance role|Permissions for EC2 container instances|
+|Container instance role|EC2 container instance operations|
 
 Example:
 
 A container starts successfully but cannot access S3.
 
-Usually investigate the application task role first.
+Investigate the task role first.
 
 Do not automatically modify the task execution role.
 
-## 19.4 EKS
+## 22.4 EKS
 
 Understand:
 
@@ -1618,19 +2536,19 @@ Understand:
 - EKS Pod Identity.
 - Kubernetes service accounts.
 - OIDC trust.
-- Workload permissions.
+- Workload identity.
 
-AWS currently recommends considering EKS Pod Identity whenever appropriate.
+Do not give every workload the full node role.
 
-Do not give every Kubernetes workload the full node role.
-
-Give each workload only the permissions it needs.
+Assign permissions to the individual workload identity.
 
 ---
 
-# 20. TERRAFORM AND CLOUDFORMATION IAM
+# 23. TERRAFORM AND IAM AS CODE
 
-## 20.1 Terraform Policy Example
+IAM should be managed like other infrastructure.
+
+## 23.1 Terraform Policy Example
 
 hcl
 
@@ -1658,46 +2576,40 @@ resource "aws_iam_policy" "developer_policy" {
 }
 ```
 
-Attach the policy to an approved role.
-
-## 20.2 Production Practices
+## 23.2 Production Practices
 
 - Store IAM code in Git.
-- Review policy changes through pull requests.
+- Review changes through pull requests.
 - Run policy validation.
 - Use Terraform plans.
 - Separate environments.
 - Protect state files.
 - Avoid hardcoded credentials.
-- Restrict the Terraform execution role.
+- Restrict Terraform execution permissions.
+- Review role trust changes.
+- Validate policy changes before deployment.
 
-## 20.3 CloudFormation
+## 23.3 Policy Review Workflow
 
-Understand:
+mermaid
 
-- Execution roles.
-- Service roles.
-- `iam:PassRole`.
-- Stack permissions.
-- Role creation permissions.
-- Organization restrictions.
-
-**Interview question:** Why does CloudFormation fail while creating a role?
-
-Possible reasons:
-
-- Missing `iam:CreateRole`.
-- Missing `iam:PassRole`.
-- Boundary requirements.
-- SCP restrictions.
-- Invalid trust policy.
-- Policy attachment restrictions.
+```
+flowchart TD
+    A[Developer Changes IAM Code]
+    A --> B[Pull Request]
+    B --> C[Policy Validation]
+    C --> D[Security Review]
+    D --> E[Terraform Plan]
+    E --> F[Approval]
+    F --> G[Apply]
+    G --> H[CloudTrail Monitoring]
+```
 
 ---
 
-# 21. IAM SECURITY BEST PRACTICES
+# 24. PRODUCTION IAM SECURITY AND GOVERNANCE
 
-!Security
+## 24.1 Essential Best Practices
 
 1. Use least privilege.
 2. Prefer temporary credentials.
@@ -1710,9 +2622,9 @@ Possible reasons:
 9. Protect permissions boundaries.
 10. Apply SCP guardrails.
 11. Evaluate RCP use cases.
-12. Enable MFA for appropriate human access.
+12. Use MFA for appropriate human access.
 13. Monitor CloudTrail.
-14. Review external access.
+14. Review external resource access.
 15. Review unused permissions.
 16. Validate policies before deployment.
 17. Protect authorization-related tags.
@@ -1720,15 +2632,48 @@ Possible reasons:
 19. Review IAM changes through code review.
 20. Conduct periodic access reviews.
 
+## 24.2 IAM Governance Lifecycle
+
+mermaid
+
+```
+flowchart TD
+    A[Access Request]
+    A --> B[Business Justification]
+    B --> C[Approval]
+    C --> D[Provision Access]
+    D --> E[Monitor Usage]
+    E --> F[Review Access]
+    F --> G{Still Required?}
+    G -->|Yes| E
+    G -->|No| H[Revoke Access]
+```
+
+## 24.3 Useful Governance Tools
+
+|Tool|Purpose|
+|---|---|
+|CloudTrail|Audit API activity|
+|IAM Access Analyzer|Identify access risks|
+|IAM Policy Simulator|Test authorization|
+|IAM Last Accessed|Review service/action usage|
+|AWS Config|Resource configuration tracking|
+|Security Hub|Central security findings|
+|AWS Organizations|Multi-account governance|
+
+IAM Access Analyzer can identify external access, unused access and policy validation findings.
+
+It can also help generate policies from observed CloudTrail activity.
+
+Generated policies still need engineering and security review.
+
 ---
 
-# 22. IAM TROUBLESHOOTING AND ACCESSDENIED
+# 25. ACCESSDENIED TROUBLESHOOTING
 
-!Troubleshooting
+This is one of the most useful practical DevOps skills.
 
-This is one of the most valuable practical skills for a DevOps engineer.
-
-## 22.1 Troubleshooting Sequence
+## 25.1 Troubleshooting Sequence
 
 ### Step 1: Identify the Actual Principal
 
@@ -1770,11 +2715,11 @@ Review all applicable policies.
 
 ### Step 7: Check Permissions Boundary
 
-Does the boundary permit the operation?
+Does the boundary allow the operation?
 
 ### Step 8: Check SCP and RCP
 
-Could an organization-level restriction be responsible?
+Could an organization restriction be responsible?
 
 ### Step 9: Check Session Policy
 
@@ -1786,7 +2731,7 @@ Examples:
 
 - KMS permissions.
 - S3 encryption.
-- VPC endpoint policy.
+- VPC endpoint policies.
 - Object ownership.
 - Trust relationship.
 - Network connectivity.
@@ -1800,9 +2745,9 @@ Use:
 - CloudTrail.
 - Service-specific logs.
 
-## 22.2 Useful AWS CLI Commands
+## 25.2 Useful CLI Commands
 
-**Check identity:**
+Check identity:
 
 bash
 
@@ -1810,7 +2755,7 @@ bash
 aws sts get-caller-identity
 ```
 
-**List IAM users:**
+List IAM users:
 
 bash
 
@@ -1818,7 +2763,7 @@ bash
 aws iam list-users
 ```
 
-**List groups:**
+List groups:
 
 bash
 
@@ -1826,7 +2771,7 @@ bash
 aws iam list-groups
 ```
 
-**Get group membership:**
+Get group membership:
 
 bash
 
@@ -1835,7 +2780,7 @@ aws iam get-group \
   --group-name Developers
 ```
 
-**List user policies:**
+List user policies:
 
 bash
 
@@ -1844,7 +2789,7 @@ aws iam list-attached-user-policies \
   --user-name john
 ```
 
-**List role policies:**
+List role policies:
 
 bash
 
@@ -1853,7 +2798,7 @@ aws iam list-attached-role-policies \
   --role-name DeploymentRole
 ```
 
-**Inspect role trust policy:**
+Inspect role trust:
 
 bash
 
@@ -1862,7 +2807,7 @@ aws iam get-role \
   --role-name DeploymentRole
 ```
 
-**Simulate policy:**
+Simulate a policy:
 
 bash
 
@@ -1873,121 +2818,67 @@ aws iam simulate-principal-policy \
   --resource-arns arn:aws:s3:::company-data/test.txt
 ```
 
-Remember:
-
 The simulator does not reproduce every live authorization path. Validate important scenarios with real requests in a sandbox.
 
 ---
 
-# 23. TOP 10 DEVOPS IAM INTERVIEW QUESTIONS
-
-!Interview Preparation
+# 26. TOP 20 DEVOPS AND PLATFORM ENGINEERING INTERVIEW QUESTIONS
 
 ## Q1. What is the difference between an IAM user, group and role?
 
 **Answer:**
 
-- User: IAM identity.
+- User: Individual IAM identity.
 - Group: Collection of IAM users.
-- Role: Assumable identity that provides temporary credentials.
+- Role: Assumable identity with temporary credentials.
 
-Enterprise example:
+In modern enterprises, workforce access generally uses federation and IAM Identity Center.
 
-Use centralized workforce identity and groups for employees, and roles for workloads and deployments.
+## Q2. Can one user belong to multiple IAM groups?
 
-**Follow-up:** Can a role belong to a group?
+Yes.
 
-No.
+Applicable group permissions are combined, subject to explicit Deny and other authorization restrictions.
 
-## Q2. What happens when one policy allows an action and another denies it?
+## Q3. Can IAM groups contain other IAM groups?
+
+No. IAM groups cannot be nested.
+
+## Q4. What happens when one policy allows an action and another denies it?
 
 An applicable explicit Deny overrides an Allow.
 
-Example:
+## Q5. What is the difference between identity-based and resource-based policies?
 
-json
+Identity-based policies attach to identities.
 
-```
-{
-  "Effect": "Allow",
-  "Action": "s3:*",
-  "Resource": "*"
-}
-```
+Resource-based policies attach to resources.
 
-Another policy:
+Examples include role policies and S3 bucket policies.
 
-json
-
-```
-{
-  "Effect": "Deny",
-  "Action": "s3:DeleteObject",
-  "Resource": "*"
-}
-```
-
-The applicable delete request is denied.
-
-## Q3. What is the difference between identity-based and resource-based policies?
-
-Identity policies attach to IAM identities.
-
-Resource policies attach to AWS resources.
-
-Examples:
-
-- Role policy.
-- S3 bucket policy.
-- SQS queue policy.
-- KMS key policy.
-
-## Q4. What is the difference between AssumeRole and PassRole?
+## Q6. What is the difference between AssumeRole and PassRole?
 
 AssumeRole obtains temporary credentials.
 
 PassRole authorizes passing a role to an AWS service.
 
-They solve different authorization problems.
+## Q7. What is a permissions boundary?
 
-## Q5. What is a permissions boundary?
+It limits the maximum permissions that identity-based policies can grant to an IAM entity.
 
-It limits the maximum permissions that identity-based policies can grant to an IAM user or role.
+It does not grant permissions itself.
 
-It does not grant permissions by itself.
-
-## Q6. What is an SCP?
+## Q8. What is an SCP?
 
 An SCP establishes maximum permissions for principals in governed AWS Organization accounts.
 
 It does not grant permissions.
 
-## Q7. How do you provide AWS access to GitHub Actions or Jenkins?
+## Q9. What is an RCP?
 
-Use a dedicated role and federated authentication.
+An RCP establishes organization-level maximum permissions for supported resources.
 
-For GitHub Actions:
-
-1. Configure OIDC provider.
-2. Create deployment role.
-3. Restrict trust policy.
-4. Grant minimum permissions.
-5. Assume role through STS.
-6. Verify identity.
-
-## Q8. What is the difference between an EC2 instance role and instance profile?
-
-The role contains the trust and permission policies.
-
-The instance profile is the mechanism through which the role is associated with an EC2 instance.
-
-## Q9. How do you troubleshoot AccessDenied?
-
-Identify principal, action and resource.
-
-Inspect identity policies, resource policies, explicit Deny, boundary, SCP, RCP, session policies, KMS and service-specific restrictions.
-
-## Q10. How would you design IAM for a company with multiple teams and accounts?
+## Q10. How do you manage AWS access for 500 employees?
 
 Use:
 
@@ -1995,115 +2886,221 @@ Use:
 - IAM Identity Center.
 - Groups.
 - Permission sets.
-- Separate AWS accounts.
+- Multiple AWS accounts.
 - Workload roles.
-- OIDC for CI/CD.
-- SCP guardrails.
-- Permissions boundaries where appropriate.
-- CloudTrail and Access Analyzer.
+- Organization guardrails.
+- Access reviews.
+
+## Q11. How would you allow QA to deploy applications?
+
+Give QA a restricted deployment capability for approved testing resources.
+
+Include required deployment actions, logs and approved role passing.
+
+Do not give QA unrestricted infrastructure administration.
+
+## Q12. How would you allow developers to access production logs without giving production administrator access?
+
+Create a restricted diagnostic role or permission set.
+
+Scope it to approved log groups and provide temporary access where appropriate.
+
+## Q13. How do you secure GitHub Actions?
+
+Use OIDC.
+
+Restrict repository, branch or environment in the trust policy.
+
+Grant minimum permissions.
+
+Avoid permanent access keys.
+
+## Q14. How do you deploy into multiple AWS accounts?
+
+Use a central federated deployment identity and dedicated target-account roles.
+
+Assume the target roles using STS.
+
+## Q15. What is the difference between an EC2 instance role and instance profile?
+
+The role contains trust and permission policies.
+
+The instance profile associates the role with EC2.
+
+## Q16. Why can an ECS application fail to access S3?
+
+Possible causes:
+
+- Incorrect task role.
+- Missing S3 permissions.
+- Incorrect bucket policy.
+- KMS restrictions.
+- Explicit Deny.
+- SCP or endpoint restrictions.
+
+## Q17. How do you prevent developers from creating administrator roles?
+
+Use:
+
+- Restricted IAM administration.
+- Permissions boundaries.
+- Controlled role templates.
+- Restricted `iam:PassRole`.
+- Organization guardrails.
+- Monitoring.
+
+## Q18. What is the difference between RBAC and ABAC?
+
+RBAC uses roles.
+
+ABAC uses attributes.
+
+A hybrid model can use roles for general capability and attributes for resource scope.
+
+## Q19. What is AWS RAM?
+
+AWS Resource Access Manager allows supported AWS resources to be shared across accounts, OUs or organizations.
+
+It is not a replacement for every cross-account IAM pattern.
+
+## Q20. How would you design IAM for a hybrid startup?
+
+Start with:
+
+- Centralized identity where practical.
+- Separate production and non-production access.
+- Reusable capabilities.
+- Workload-specific roles.
+- OIDC-based CI/CD.
+- Temporary elevated access.
+- Cross-account roles as the account architecture grows.
+- Lightweight governance that can scale.
 
 ---
 
-# 24. FIVE ENTERPRISE PRODUCTION SCENARIOS
+# 27. TEN PRODUCTION SCENARIOS
 
-!Production Scenarios
+## SCENARIO 1: Developer Needs Production Logs
 
-## 🔴 SCENARIO 1: Developers Must Not Directly Access Production
+**Problem:**
 
-### Business Problem
+A developer is investigating a production bug.
 
-A company has:
+They need CloudWatch access but should not have production administrator permissions.
 
-- 30 developers.
-- 8 DevOps engineers.
-- 4 AWS accounts.
+**Solution:**
 
-Developers need development access but should not directly administer production.
+- Create a production diagnostic permission set or role.
+- Restrict access to approved log groups.
+- Require approval where appropriate.
+- Use temporary access.
+- Audit usage.
 
-### Architecture
+**Interview question:**
 
-mermaid
-
-```
-flowchart TD
-    A[Corporate Identity]
-    A --> B[IAM Identity Center]
-    B --> C[Developers]
-    B --> D[DevOps]
-    C --> E[Development Access]
-    D --> F[Deployment Role]
-    F --> G[Production]
-```
-
-### Solution
-
-- Developer permission set for development.
-- Limited read-only access to staging.
-- No routine production administration access.
-- Separate production deployment role.
-- Protected CI/CD workflow.
-- CloudTrail monitoring.
-
-### Interview Question
-
-How do you allow developers to contribute to production deployments without giving them production administrator access?
+How do you enable production troubleshooting without giving developers production administration?
 
 **Answer:**
 
-Separate human access from workload access. Developers submit code changes, and an approved CI/CD pipeline assumes a restricted deployment role.
+Separate diagnostic permissions from infrastructure modification permissions and provide controlled, auditable access.
 
 ---
 
-## 🔴 SCENARIO 2: GitHub Actions Can Push to ECR but Cannot Update ECS
+## SCENARIO 2: QA Needs Deployment Permissions
 
-### Business Problem
+**Problem:**
 
-mermaid
+QA engineers deploy test builds, invoke APIs and inspect application logs.
 
-```
-flowchart TD
-    A[GitHub Actions]
-    A --> B[Docker Build]
-    B --> C[ECR Push]
-    C --> D[ECS Deployment]
-```
+A traditional read-only QA policy is insufficient.
 
-Image publishing succeeds, but ECS deployment fails.
+**Solution:**
 
-### Investigation
+Provide:
 
-|Operation|IAM Action|
+- Testing deployment role.
+- Approved ECS update permissions.
+- Approved `iam:PassRole`.
+- CloudWatch read access.
+- Test API invocation.
+- Test data access.
+
+Keep production permissions separate.
+
+**Interview question:**
+
+Would you give QA DevOps permissions?
+
+**Answer:**
+
+Not necessarily. I would identify the exact deployment operations QA needs and create a restricted deployment capability.
+
+---
+
+## SCENARIO 3: Developer Needs to Deploy a Feature Branch
+
+**Problem:**
+
+A developer wants to test a feature without waiting for the central DevOps team.
+
+**Solution:**
+
+- Use a dedicated development deployment role.
+- Restrict deployment to development resources.
+- Use approved CI/CD workflows.
+- Restrict role passing.
+- Avoid production trust relationships.
+
+**Interview question:**
+
+How do you enable developer self-service without giving developers administrator access?
+
+**Answer:**
+
+Provide constrained deployment capabilities and controlled workload roles, with permissions boundaries where developers can create IAM roles.
+
+---
+
+## SCENARIO 4: GitHub Actions Can Push to ECR but Cannot Deploy ECS
+
+**Problem:**
+
+Docker image publishing succeeds, but deployment fails.
+
+**Investigation:**
+
+|Operation|Permission|
 |---|---|
 |ECR authentication|`ecr:GetAuthorizationToken`|
 |Push image|`ecr:PutImage`|
 |Upload layers|`ecr:UploadLayerPart`|
-|Describe service|`ecs:DescribeServices`|
+|Describe ECS service|`ecs:DescribeServices`|
 |Update service|`ecs:UpdateService`|
 |Register task definition|`ecs:RegisterTaskDefinition`|
 |Pass approved role|`iam:PassRole`|
 
-### Solution
+**Solution:**
 
-1. Verify the assumed role.
-2. Inspect ECR permissions.
-3. Inspect ECS permissions.
-4. Inspect `iam:PassRole`.
-5. Check task role trust.
-6. Check SCP restrictions.
+Check:
 
-**Interview Answer:**
+1. Actual assumed role.
+2. ECR repository permissions.
+3. ECS permissions.
+4. `iam:PassRole`.
+5. Task role trust.
+6. SCP restrictions.
 
-Separate image-publishing permissions and deployment permissions where practical. Scope the deployment role to approved repositories, clusters, services and task roles.
+Separate image publishing and deployment permissions where practical.
 
 ---
 
-## 🔴 SCENARIO 3: ECS Application Cannot Access Secrets Manager
+## SCENARIO 5: ECS Cannot Access Secrets Manager
 
-### Business Problem
+**Problem:**
 
-The application starts but cannot retrieve its database credentials.
+Application starts but cannot retrieve database credentials.
 
-**Error:**
+Error:
 
 text
 
@@ -2113,31 +3110,17 @@ Not authorized to perform:
 secretsmanager:GetSecretValue
 ```
 
-### Architecture
+**Investigation:**
 
-mermaid
-
-```
-flowchart TD
-    A[ECS]
-    A --> B[Task Definition]
-    B --> C[Application]
-    C --> D[Task Role]
-    D --> E[Secrets Manager]
-    E --> F[Database Secret]
-```
-
-### Investigation
-
-- Correct task role?
+- Correct ECS task role?
 - Correct secret ARN?
 - `secretsmanager:GetSecretValue`?
-- Customer-managed KMS permissions?
+- KMS authorization?
 - Resource policy?
 - Explicit Deny?
 - Network connectivity?
 
-### Example Policy
+Example:
 
 json
 
@@ -2154,55 +3137,41 @@ json
 }
 ```
 
-### Interview Answer
+The application generally uses its task role.
 
-The application should use its ECS task role. I would verify its secret permissions, resource ARN, KMS authorization and applicable resource policies.
-
-I would not automatically attach permissions to the ECS execution role.
+Do not automatically modify the task execution role.
 
 ---
 
-## 🔴 SCENARIO 4: Developers Can Create Excessively Privileged IAM Roles
+## SCENARIO 6: Developer Creates an Overprivileged IAM Role
 
-### Business Problem
+**Problem:**
 
-Developers are allowed to create workload roles.
+Developers can create workload roles.
 
-One creates a role with broad permissions.
+One creates a role with excessive permissions.
 
-### Solution
+**Solution:**
 
 - Restrict IAM role creation.
-- Enforce approved permissions boundaries.
+- Require an approved permissions boundary.
 - Restrict policy attachment.
 - Restrict inline policy creation.
+- Restrict trust policy modification.
 - Restrict `iam:PassRole`.
-- Protect trust policies.
-- Monitor IAM modifications.
-- Review escalation paths.
+- Monitor IAM changes.
 
-### Interview Answer
-
-Use permissions boundaries as delegated administration guardrails, together with narrowly scoped IAM administration policies and organization controls.
-
-A boundary alone is not a complete privilege-escalation prevention mechanism.
+A permissions boundary alone is not a complete privilege-escalation prevention system.
 
 ---
 
-## 🔴 SCENARIO 5: One CI/CD Pipeline Deploys to Multiple AWS Accounts
+## SCENARIO 7: One Pipeline Deploys to Multiple AWS Accounts
 
-### Business Problem
+**Problem:**
 
-A company has:
+A central pipeline deploys to development, staging and production.
 
-- Development.
-- Testing.
-- Staging.
-- Production.
-
-One centrally managed pipeline must deploy to all accounts.
-
-### Architecture
+**Solution:**
 
 mermaid
 
@@ -2210,43 +3179,99 @@ mermaid
 flowchart TD
     A[CI/CD Pipeline]
     A --> B[OIDC]
-    B --> C[AWS STS]
-    C --> D[Central Role]
-    D --> E[Development]
-    D --> F[Testing]
-    D --> G[Staging]
-    D --> H[Production]
-    H --> I[Approval Gate]
+    B --> C[Central Role]
+    C --> D[Development Role]
+    C --> E[Staging Role]
+    C --> F[Production Role]
 ```
 
-### Implementation
+Use separate permissions in each account.
 
-1. Configure OIDC.
-2. Create the central role.
-3. Create deployment roles in target accounts.
-4. Configure cross-account trust.
-5. Grant AssumeRole permissions.
-6. Restrict permissions per environment.
-7. Protect production deployment with approvals.
-8. Monitor role assumptions and deployments.
-
-### Interview Answer
-
-Use federated authentication and short-lived credentials. Separate target-account deployment roles and apply environment-specific permissions. Use pipeline approvals and CloudTrail monitoring for production.
+Production requires appropriate approval and audit controls.
 
 ---
 
-# 25. FIVE HANDS-ON LABS
+## SCENARIO 8: Centralized ECR Is Shared Across Accounts
 
-!Hands On
+**Problem:**
 
-> [!WARNING] Use a dedicated sandbox AWS account. Do not experiment with production IAM identities or permissions.
+A central platform team owns ECR.
 
-## 🟢 LAB 1: Users, Groups and Policies
+Application accounts need to pull images.
+
+**Solution:**
+
+- Configure repository resource policy.
+- Grant appropriate consumer permissions.
+- Check ECR authentication.
+- Validate cross-account permissions.
+- Check KMS and network restrictions where applicable.
+
+**Interview question:**
+
+Why is an ECR identity policy alone sometimes insufficient for cross-account image access?
+
+**Answer:**
+
+Because the repository-owning account must authorize the external account or principal through the appropriate resource permissions.
+
+---
+
+## SCENARIO 9: A Developer Can Read S3 but Cannot Decrypt Objects
+
+**Problem:**
+
+The user can access an S3 object but receives an error when reading encrypted content.
+
+**Likely cause:**
+
+The object uses a customer-managed KMS key and the principal lacks the required KMS authorization.
+
+**Investigation:**
+
+- S3 object permissions.
+- KMS key policy.
+- KMS identity permissions.
+- Encryption context.
+- Explicit Deny.
+- Cross-account key permissions if applicable.
+
+**Lesson:**
+
+S3 access and KMS decryption are separate authorization requirements.
+
+---
+
+## SCENARIO 10: Shared Logs Are Accessible Across Accounts, but Sensitive Logs Must Remain Restricted
+
+**Problem:**
+
+Developers need application logs, while security teams need audit logs.
+
+**Solution:**
+
+- Central logging account.
+- Separate log groups or data stores.
+- Resource-specific access.
+- Separate security and application roles.
+- Encryption controls.
+- Audited cross-account access.
+
+Do not give all engineering employees unrestricted access to the log archive.
+
+---
+
+# 28. SEVEN HANDS-ON LABS
+
+> [!WARNING] Use a dedicated AWS sandbox. Do not experiment with production credentials, IAM roles or resources.
+
+## LAB 1: IAM Users, Groups and Multiple Memberships
 
 **Difficulty:** Beginner
 
-**Objective:** Understand group-based permissions.
+### Objective
+
+Understand how group permissions combine.
 
 ### Step 1: Create Groups
 
@@ -2254,8 +3279,8 @@ text
 
 ```
 Developers
-DevOps
-Security
+ProjectAlpha
+CloudReadOnly
 ```
 
 ### Step 2: Create Users
@@ -2266,23 +3291,25 @@ text
 john
 david
 mike
-sarah
 ```
 
-### Step 3: Assign
+### Step 3: Assign Membership
 
 text
 
 ```
 Developers:
-  john
-  david
+    john
+    david
 
-DevOps:
-  mike
+ProjectAlpha:
+    john
+    mike
 
-Security:
-  sarah
+CloudReadOnly:
+    john
+    david
+    mike
 ```
 
 ### Step 4: Create a Developer S3 Policy
@@ -2311,23 +3338,24 @@ json
 
 Attach it to Developers.
 
-### Step 5: Test Permissions
+### Step 5: Test
 
-**Expected Result:**
+Expected:
 
-John and David receive developer permissions.
-
-Mike does not receive them automatically.
+- John receives developer access.
+- David receives developer access.
+- Mike does not receive developer access through Developers.
+- John receives ProjectAlpha permissions separately.
 
 ### Challenge
 
-Add John to ProjectAlpha and give it access to a second bucket.
+Remove John from Developers but keep him in ProjectAlpha.
 
-Explain why John receives permissions from both groups.
+Explain which permissions disappear.
 
 ---
 
-## 🟡 LAB 2: Explicit Deny and Policy Evaluation
+## LAB 2: Explicit Deny and Policy Evaluation
 
 **Difficulty:** Beginner to Intermediate
 
@@ -2357,11 +3385,11 @@ json
 
 ### Step 3
 
-Attach both policies to the test role.
+Attach both policies to a sandbox role.
 
-### Step 4: Test Permissions
+### Step 4: Test
 
-List the bucket:
+List:
 
 bash
 
@@ -2369,7 +3397,7 @@ bash
 aws s3 ls s3://iam-training-bucket
 ```
 
-Attempt deletion only on a disposable test object:
+Attempt deletion of a disposable test object:
 
 bash
 
@@ -2379,30 +3407,30 @@ aws s3api delete-object \
   --key test-file.txt
 ```
 
-**Expected Result:**
+Expected:
 
 The applicable explicit Deny prevents deletion.
 
 ### Challenge
 
-Remove the Deny policy and repeat.
-
-Explain the difference.
+Explain what happens after removing the Deny statement.
 
 ---
 
-## 🟡 LAB 3: EC2 IAM Role
+## LAB 3: EC2 IAM Role
 
 **Difficulty:** Intermediate
 
-**Objective:** Understand instance profiles and temporary credentials.
+### Objective
+
+Understand instance profiles and temporary credentials.
 
 ### Steps
 
-1. Create an IAM role.
-2. Select EC2 as the trusted service.
+1. Create a role.
+2. Select EC2 as trusted service.
 3. Attach a restricted S3 read policy.
-4. Associate the role with a disposable EC2 instance.
+4. Associate it with a disposable EC2 instance.
 5. Connect to the instance.
 6. Verify identity.
 
@@ -2420,27 +3448,29 @@ bash
 aws s3 ls s3://iam-training-bucket
 ```
 
-**Expected Result:**
+Expected:
 
-The instance accesses S3 using temporary role credentials.
+EC2 accesses S3 using temporary role credentials.
 
 No permanent access keys are stored on the instance.
 
 ---
 
-## 🟠 LAB 4: GitHub Actions OIDC
+## LAB 4: GitHub Actions OIDC
 
 **Difficulty:** Advanced
 
-**Objective:** Authenticate a pipeline without permanent AWS access keys.
+### Objective
+
+Authenticate a pipeline without permanent AWS credentials.
 
 ### Steps
 
 1. Configure the GitHub OIDC provider.
 2. Create a deployment role.
-3. Configure trust policy.
+3. Configure its trust policy.
 4. Restrict repository and branch.
-5. Grant minimum deployment permissions.
+5. Grant minimum permissions.
 6. Add `id-token: write`.
 7. Configure AWS credentials action.
 8. Run:
@@ -2451,19 +3481,110 @@ bash
 aws sts get-caller-identity
 ```
 
-**Expected Result:**
+Expected:
 
-The workflow assumes the deployment role.
+The workflow assumes the intended deployment role.
 
 ### Challenge
 
-Change the trust policy to reject another repository.
+Configure the trust policy to reject another repository.
 
-Verify that only the authorized repository can assume the role.
+Verify that the unauthorized repository cannot assume the role.
 
 ---
 
-## 🔴 LAB 5: Diagnose AccessDenied
+## LAB 5: Cross-Account AssumeRole
+
+**Difficulty:** Advanced
+
+### Objective
+
+Deploy from one AWS account into another.
+
+### Account Setup
+
+text
+
+```
+Account A:
+    CentralPipelineRole
+
+Account B:
+    DeploymentRole
+```
+
+### Steps
+
+1. Create DeploymentRole in Account B.
+2. Add Account A role to its trust policy.
+3. Attach restricted deployment permissions.
+4. Allow `sts:AssumeRole` from Account A.
+5. Assume the target role.
+6. Verify identity.
+
+bash
+
+```
+aws sts get-caller-identity
+```
+
+Expected:
+
+The returned identity belongs to the assumed role in Account B.
+
+### Challenge
+
+Remove the trust relationship and explain why AssumeRole fails.
+
+---
+
+## LAB 6: Production Diagnostic Access
+
+**Difficulty:** Advanced
+
+### Objective
+
+Provide controlled log access without administrator permissions.
+
+### Steps
+
+1. Create a sandbox CloudWatch log group.
+2. Create a diagnostic role.
+3. Allow required log-reading actions.
+4. Restrict the resource to the approved log group.
+5. Test access.
+6. Verify unrelated log groups remain inaccessible.
+
+Example policy:
+
+json
+
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogStreams",
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents"
+      ],
+      "Resource": "arn:aws:logs:ap-south-1:111122223333:log-group:/company/application:*"
+    }
+  ]
+}
+```
+
+Check the service authorization reference for action-specific resource support and any additional permissions required.
+
+### Challenge
+
+Design a second role that can read deployment logs but not application logs.
+
+---
+
+## LAB 7: Diagnose AccessDenied
 
 **Difficulty:** Advanced
 
@@ -2484,7 +3605,7 @@ aws iam get-role \
   --role-name DeploymentRole
 ```
 
-### Step 3: Inspect Attached Policies
+### Step 3: Inspect Policies
 
 bash
 
@@ -2504,52 +3625,65 @@ aws iam simulate-principal-policy \
   --resource-arns arn:aws:s3:::iam-training-bucket/test.txt
 ```
 
-### Step 5: Inspect CloudTrail and Access Analyzer
+### Step 5: Investigate
 
-**Expected Result:**
+Use:
 
-Identify the actual principal, failed action and authorization restriction.
+- CloudTrail.
+- IAM Access Analyzer.
+- Policy Simulator.
+- Service-specific logs.
 
 ### Challenge
 
-Create three separate failure cases:
+Create three different failure cases:
 
 1. Missing identity permission.
 2. Applicable explicit Deny.
-3. Missing KMS permission.
+3. Missing KMS authorization.
 
 Explain how you distinguish them.
 
 ---
 
-# 26. ENTERPRISE CAPSTONE PROJECT
-
-!Capstone
+# 29. ENTERPRISE CAPSTONE PROJECT
 
 ## Company: CloudNova
 
-Employees:
+You are the DevOps/Platform Engineer responsible for designing its IAM architecture.
 
-- 40 Developers.
-- 10 DevOps Engineers.
-- 8 QA Engineers.
-- 5 Security Engineers.
-- 4 DBAs.
-- 3 Finance Employees.
+### Organization
 
-AWS Accounts:
+|Team|Employees|
+|---|---|
+|Developers|40|
+|DevOps|10|
+|QA|8|
+|Security|5|
+|DBA|4|
+|SRE|5|
+|Finance|3|
 
-mermaid
+### AWS Accounts
+
+text
 
 ```
-flowchart TD
-    A[CloudNova Organization]
-    A --> B[Management]
-    A --> C[Security]
-    A --> D[Development]
-    A --> E[Testing]
-    A --> F[Staging]
-    A --> G[Production]
+AWS Organization
+    |
+    +---- Management
+    |
+    +---- Security
+    |
+    +---- Shared Services
+    |
+    +---- Development
+    |
+    +---- Testing
+    |
+    +---- Staging
+    |
+    +---- Production
 ```
 
 ## Your Assignment
@@ -2558,34 +3692,43 @@ Design the complete IAM architecture.
 
 You must:
 
-1. Design the workforce identity architecture.
-2. Create appropriate groups.
+1. Design workforce identity.
+2. Create group structures.
 3. Design permission sets.
-4. Design customer-managed policies.
-5. Separate production and development.
-6. Configure workload roles.
-7. Configure CI/CD deployment roles.
-8. Configure cross-account deployment.
-9. Implement permissions boundaries where appropriate.
-10. Implement SCP guardrails.
-11. Evaluate RCP use cases.
-12. Create an IAM troubleshooting workflow.
-13. Document the authorization architecture.
-14. Prepare an interview explanation.
+4. Create reusable policies.
+5. Define developer access.
+6. Define QA deployment access.
+7. Define DevOps infrastructure access.
+8. Define SRE incident response access.
+9. Separate production and development.
+10. Configure workload roles.
+11. Configure CI/CD authentication.
+12. Configure cross-account deployment.
+13. Design shared ECR access.
+14. Design centralized logging access.
+15. Implement permissions boundaries where appropriate.
+16. Implement SCP guardrails.
+17. Evaluate RCP use cases.
+18. Design temporary production access.
+19. Create troubleshooting workflows.
+20. Document the architecture.
 
 ## Expected Deliverables
 
 |Deliverable|Description|
 |---|---|
-|Architecture diagram|Complete identity and account architecture|
-|Access matrix|Team-to-account permissions|
-|Policy JSON|Example permission policies|
+|Architecture diagram|Identity and account architecture|
+|Access matrix|Team-to-capability mapping|
+|Policy JSON|Permission policies|
 |Trust policies|Role assumption design|
-|CI/CD design|Pipeline identity and permissions|
+|Permission sets|Workforce access|
+|Cross-account design|Role and resource sharing|
+|CI/CD design|OIDC authentication|
+|Shared services|Central infrastructure permissions|
 |SCP design|Organization guardrails|
 |Boundary design|Delegated IAM controls|
 |Testing evidence|Simulator and sandbox results|
-|Security review|Least-privilege review|
+|Security review|Least-privilege validation|
 
 ## Success Criteria
 
@@ -2594,79 +3737,100 @@ You must be able to explain:
 - Who can access AWS?
 - How does authentication happen?
 - Which groups receive which permissions?
-- How are production permissions separated?
-- How do pipelines authenticate?
+- Can developers deploy their own features?
+- Can QA deploy and inspect logs?
+- Can DevOps deploy without unrestricted production access?
+- How does production troubleshooting work?
 - How does cross-account access work?
+- How are shared resources accessed?
 - How are excessive permissions prevented?
-- How do you troubleshoot authorization failures?
+- How do you troubleshoot AccessDenied?
 
 ---
 
-# 27. SEVEN-DAY REVISION GUIDE
+# 30. SEVEN-DAY REVISION GUIDE
 
-!Revision
+## Day 1: IAM Fundamentals
 
-## 🟢 Day 1: IAM Fundamentals
-
-**Study:**
+Study:
 
 - Users.
 - Groups.
 - Roles.
 - Policies.
 - ARNs.
-- JSON structure.
+- JSON.
 
-**Practice:**
+Practice:
 
-Create three groups and four test users.
+Create three groups and four sandbox users.
 
-**Goal:**
+Goal:
 
-Explain how group membership affects permissions.
+Explain how permissions combine across groups.
 
-## 🟡 Day 2: Policy Evaluation
+## Day 2: Flexible Access Design
 
-**Study:**
+Study:
+
+- Capability-based access.
+- RBAC.
+- ABAC.
+- Project access.
+- Environment access.
+- Temporary access.
+
+Practice:
+
+Design permissions for a developer, tester and SRE.
+
+Goal:
+
+Explain why job titles alone are insufficient.
+
+## Day 3: Policy Evaluation
+
+Study:
 
 - Allow.
 - Explicit Deny.
 - Implicit Deny.
-- Identity policies.
 - Resource policies.
 - Boundaries.
-- SCP and RCP.
+- SCP.
+- RCP.
 - Session policies.
 
-**Practice:**
+Practice:
 
 Predict policy outcomes before running the simulator.
 
-**Goal:**
+Goal:
 
 Explain why AdministratorAccess may not result in unrestricted access.
 
-## 🟠 Day 3: Roles and Cross-Account Access
+## Day 4: Roles and Cross-Account Access
 
-**Study:**
+Study:
 
 - Trust policies.
 - STS.
 - AssumeRole.
 - PassRole.
-- Cross-account trust.
+- Cross-account roles.
+- AWS RAM.
 
-**Practice:**
+Practice:
 
-Assume a test role using AWS CLI.
+Assume a test role in another account.
 
-**Goal:**
+Goal:
 
 Explain the difference between trust and permission.
 
-## 🔵 Day 4: DevOps Workloads
+## Day 5: DevOps Workloads
 
-**Study:**
+Study:
 
 - EC2.
 - Lambda.
@@ -2674,77 +3838,61 @@ Explain the difference between trust and permission.
 - EKS.
 - GitHub OIDC.
 - Jenkins.
+- Terraform.
 
-**Practice:**
+Practice:
 
 Configure a workload role and pipeline identity.
 
-**Goal:**
+Goal:
 
-Explain how applications and pipelines obtain temporary credentials.
+Explain how workloads obtain temporary credentials.
 
-## 🟣 Day 5: Enterprise IAM
+## Day 6: Enterprise Architecture
 
-**Study:**
+Study:
 
 - IAM Identity Center.
 - Permission sets.
 - Organizations.
+- Shared services.
 - Multi-account architecture.
-- RBAC.
-- ABAC.
+- SCP.
+- RCP.
+- Centralized logging.
 
-**Practice:**
+Practice:
 
-Design access for five teams and four AWS accounts.
+Design access for five teams across six AWS accounts.
 
-**Goal:**
+Goal:
 
-Draw an enterprise IAM architecture.
+Draw and explain a multi-account architecture.
 
-## 🟤 Day 6: Troubleshooting
+## Day 7: Troubleshooting and Mock Interview
 
-**Study:**
+Study:
 
 - AccessDenied.
 - CloudTrail.
 - IAM Policy Simulator.
 - Access Analyzer.
-- KMS permissions.
+- KMS.
 - VPC endpoint policies.
 
-**Practice:**
+Practice:
 
-Diagnose three failing authorization requests.
+Diagnose three authorization failures.
 
-**Goal:**
+Goal:
 
 Troubleshoot without blindly granting AdministratorAccess.
 
-## 🏆 Day 7: Mock Interview
-
-Practice these questions:
-
-1. Explain IAM policy evaluation.
-2. AssumeRole versus PassRole?
-3. What is a permissions boundary?
-4. What is an SCP?
-5. How does IAM Identity Center work?
-6. How do you secure GitHub Actions?
-7. How do you manage 500 developers?
-8. How do you secure ECS application permissions?
-9. How do you implement cross-account deployment?
-10. How do you troubleshoot AccessDenied?
-
-**Goal:** Design, explain and defend an enterprise IAM architecture.
-
 ---
 
-# 28. ONE-PAGE AWS IAM CHEAT SHEET
+# 31. ONE-PAGE AWS IAM CHEAT SHEET
 
-!Cheat Sheet
-
-## 1. IAM COMPONENTS
+## IAM COMPONENTS
 
 |Component|Purpose|
 |---|---|
@@ -2757,9 +3905,9 @@ Practice these questions:
 |Boundary|Maximum identity-based permissions|
 |SCP|Principal guardrail|
 |RCP|Resource guardrail|
-|Identity Center|Centralized workforce access|
+|Identity Center|Workforce access|
 
-## 2. POLICY STRUCTURE
+## POLICY STRUCTURE
 
 json
 
@@ -2774,7 +3922,7 @@ json
 }
 ```
 
-## 3. POLICY EVALUATION
+## POLICY EVALUATION
 
 text
 
@@ -2787,16 +3935,16 @@ Applicable Explicit Deny = Deny
 
 Permissions Boundary = Identity Permission Limit
 
-SCP = Principal Guardrail
+SCP = Organization Principal Guardrail
 
-RCP = Resource Guardrail
+RCP = Organization Resource Guardrail
 
 Session Policy = Session Permission Limit
 ```
 
-Remember resource-policy exceptions involving direct grants to principal sessions.
+Remember the special resource-policy cases involving direct role-session grants.
 
-## 4. IMPORTANT IAM ACTIONS
+## IMPORTANT IAM ACTIONS
 
 text
 
@@ -2807,16 +3955,19 @@ iam:PassRole
 iam:CreateRole
 iam:AttachRolePolicy
 iam:PutRolePolicy
+
 s3:GetObject
 s3:PutObject
+
 ec2:DescribeInstances
 ecs:UpdateService
 lambda:InvokeFunction
+
 secretsmanager:GetSecretValue
 kms:Decrypt
 ```
 
-## 5. DEVOPS WORKLOAD IDENTITY
+## DEVOPS WORKLOAD IDENTITY
 
 |Workload|Identity|
 |---|---|
@@ -2828,7 +3979,7 @@ kms:Decrypt
 |GitHub Actions|OIDC and IAM role|
 |Jenkins|Workload or federated role|
 
-## 6. ASSUMEROLE VS PASSROLE
+## ASSUMEROLE VS PASSROLE
 
 text
 
@@ -2838,7 +3989,7 @@ AssumeRole = Obtain temporary credentials
 PassRole = Authorize passing role to AWS service
 ```
 
-## 7. ENTERPRISE ARCHITECTURE
+## MULTI-ACCOUNT ARCHITECTURE
 
 mermaid
 
@@ -2849,13 +4000,38 @@ flowchart TD
     B --> C[Groups]
     C --> D[Permission Sets]
     D --> E[AWS Organizations]
-    E --> F[DEV]
-    E --> G[TEST]
-    E --> H[STAGING]
-    E --> I[PROD]
+    E --> F[Development]
+    E --> G[Testing]
+    E --> H[Staging]
+    E --> I[Production]
+    E --> J[Shared Services]
+    E --> K[Security]
 ```
 
-## 8. TROUBLESHOOTING COMMANDS
+## CROSS-ACCOUNT ACCESS
+
+text
+
+```
+Source Identity
+      |
+      v
+AssumeRole Permission
+      |
+      v
+Target Role Trust
+      |
+      v
+Temporary Credentials
+      |
+      v
+Target Role Permissions
+      |
+      v
+Target Resources
+```
+
+## TROUBLESHOOTING COMMANDS
 
 bash
 
@@ -2874,7 +4050,7 @@ aws iam simulate-principal-policy \
   --resource-arns RESOURCE_ARN
 ```
 
-## 9. TROUBLESHOOTING CHECKLIST
+## TROUBLESHOOTING CHECKLIST
 
 text
 
@@ -2896,7 +4072,7 @@ text
 [ ] Service-specific restriction?
 ```
 
-## 10. TOP INTERVIEW TOPICS
+## TOP INTERVIEW TOPICS
 
 1. Policy evaluation.
 2. Trust policies.
@@ -2908,99 +4084,154 @@ text
 8. IAM Identity Center.
 9. GitHub OIDC.
 10. AccessDenied troubleshooting.
+11. Flexible developer access.
+12. QA deployment permissions.
+13. Shared services.
+14. Multi-account architecture.
+15. Production diagnostics.
 
-### ⭐ GOLDEN INTERVIEW ANSWER
+## GOLDEN INTERVIEW ANSWER
 
-> "I would centralize workforce authentication using an identity provider and IAM Identity Center. I would organize employees into groups and assign reusable permission sets across separate AWS accounts. For workloads, I would use dedicated IAM roles and temporary credentials. CI/CD pipelines would authenticate using OIDC instead of static access keys. I would enforce least privilege through customer-managed policies, permissions boundaries where appropriate, SCPs and resource-level controls. Finally, I would validate permissions using IAM Access Analyzer, monitor activity through CloudTrail, and establish periodic access reviews."
+"I would centralize workforce authentication using a corporate identity provider and IAM Identity Center. I would organize access around reusable permission sets and capabilities rather than relying exclusively on job titles. Developers, QA, DevOps and SRE engineers can have overlapping but appropriately scoped permissions.
 
----
+For workloads, I would use dedicated IAM roles and temporary credentials. CI/CD pipelines would authenticate using OIDC rather than static access keys. For multi-account environments, I would use cross-account roles, resource policies and AWS RAM according to the resource-sharing requirement.
 
-# 29. OFFICIAL AWS DOCUMENTATION AND LEARNING RESOURCES
+I would enforce least privilege through customer-managed policies, permissions boundaries where appropriate, SCPs and resource-level controls. Production access would be separated into routine, deployment, diagnostic and emergency access paths.
 
-!Documentation
-
-Use these as your long-term reference library.
-
-## 📘 IAM Fundamentals and Policies
-
-|#|Resource|Documentation|
-|---|---|---|
-|1|IAM Introduction|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)|
-|2|IAM Policy Types|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html)|
-|3|Policy JSON Grammar|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html)|
-|4|Identity vs Resource Policies|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html)|
-|5|Policy Evaluation Logic|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html)|
-|6|Detailed Policy Evaluation|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html)|
-
-## 🔐 IAM Security and Boundaries
-
-|#|Resource|Documentation|
-|---|---|---|
-|7|IAM Security Best Practices|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)|
-|8|Permissions Boundaries|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)|
-|9|IAM Access Analyzer|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html)|
-|10|IAM Policy Validation|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html)|
-|11|Testing IAM Policies|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html)|
-|12|IAM Security Audit Guide|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-audit-guide.html)|
-
-## 🏢 Enterprise IAM
-
-|#|Resource|Documentation|
-|---|---|---|
-|13|IAM Identity Center|[Read Documentation](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)|
-|14|Permission Sets|[Read Documentation](https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsets.html)|
-|15|Assigning Groups and Users|[Read Documentation](https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html)|
-|16|AWS Organizations|[Read Documentation](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)|
-|17|Service Control Policies|[Read Documentation](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)|
-|18|Resource Control Policies|[Read Documentation](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)|
-
-## ⚙️ DevOps and Workload Identity
-
-|#|Resource|Documentation|
-|---|---|---|
-|19|AWS OIDC Federation|[Read Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html)|
-|20|GitHub Actions OIDC with AWS|[Read Documentation](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)|
-|21|ECS IAM Roles|[Read Documentation](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-iam-role-overview.html)|
-|22|ECS IAM Best Practices|[Read Documentation](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-iam-roles.html)|
-|23|Lambda Execution Roles|[Read Documentation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html)|
-|24|EKS Pod Identity and Workload Access|[Read Documentation](https://docs.aws.amazon.com/eks/latest/userguide/service-accounts.html)|
-|25|EKS IRSA|[Read Documentation](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html)|
-|26|AWS Well-Architected Framework|[Read Documentation](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)|
+Finally, I would validate policies using IAM Access Analyzer, monitor activity through CloudTrail, review unused permissions and periodically reassess access as teams and responsibilities change."
 
 ---
 
-# 🎓 FINAL LEARNING OBJECTIVE
+# 32. OFFICIAL AWS DOCUMENTATION AND LEARNING RESOURCES
 
-By the end of this handbook, you should be able to perform the following tasks independently.
+Use these official resources as your long-term reference library.
+
+## IAM Fundamentals
+
+|Resource|Official Documentation|
+|---|---|
+|IAM Introduction|[https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)|
+|IAM Policy Types|[https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html)|
+|Policy JSON Grammar|[https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html)|
+|Identity vs Resource Policies|[https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html)|
+|Policy Evaluation Logic|[https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html)|
+|Detailed Evaluation|[https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html)|
+
+## Security and Permissions
+
+|Resource|Official Documentation|
+|---|---|
+|IAM Security Best Practices|[https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)|
+|Permissions Boundaries|[https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)|
+|IAM Access Analyzer|[https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html)|
+|Policy Validation|[https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html)|
+|Policy Testing|[https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html)|
+|IAM Security Audit Guide|[https://docs.aws.amazon.com/IAM/latest/UserGuide/security-audit-guide.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-audit-guide.html)|
+
+## Identity Center and Organizations
+
+|Resource|Official Documentation|
+|---|---|
+|IAM Identity Center|[https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)|
+|Permission Sets|[https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsets.html](https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsets.html)|
+|Assign Users and Groups|[https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html](https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html)|
+|AWS Organizations|[https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)|
+|SCP|[https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)|
+|RCP|[https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)|
+
+## Multi-Account and Shared Services
+
+|Resource|Official Documentation|
+|---|---|
+|Organizing AWS Accounts|https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/welcome.html|
+|Recommended OUs and Accounts|https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/recommended-ous-and-accounts.html|
+|Foundational OUs|[https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/foundational-ous.html](https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/foundational-ous.html)|
+|Application OUs|[https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/application-ous.html](https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/application-ous.html)|
+|Cross-Account Access|[https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html)|
+|AWS RAM|[https://docs.aws.amazon.com/ram/latest/userguide/what-is.html](https://docs.aws.amazon.com/ram/latest/userguide/what-is.html)|
+
+## DevOps and Workload Identity
+
+|Resource|Official Documentation|
+|---|---|
+|OIDC Federation|[https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html)|
+|GitHub Actions OIDC|[https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)|
+|ECS IAM Roles|[https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-iam-role-overview.html](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-iam-role-overview.html)|
+|ECS IAM Security|[https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-iam-roles.html](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-iam-roles.html)|
+|Lambda Execution Roles|[https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html)|
+|EKS Workload Identity|[https://docs.aws.amazon.com/eks/latest/userguide/service-accounts.html](https://docs.aws.amazon.com/eks/latest/userguide/service-accounts.html)|
+|EKS IRSA|[https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html)|
+|AWS Well-Architected|[https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)|
+
+## IAM Action and Resource Reference
+
+Use the Service Authorization Reference to verify:
+
+- Whether an action supports resource-level permissions.
+- Which ARN format is valid.
+- Which condition keys are supported.
+- Whether an action requires additional permissions.
+
+[https://docs.aws.amazon.com/service-authorization/latest/reference/reference.html](https://docs.aws.amazon.com/service-authorization/latest/reference/reference.html)
+
+---
+
+# FINAL LEARNING OBJECTIVE
+
+By completing this handbook and the labs, you should be able to:
 
 |Skill|Expected Capability|
 |---|---|
 |IAM Fundamentals|Explain users, groups, roles and policies|
-|Policy Writing|Create JSON policies|
-|Group Management|Design permissions for multiple teams|
+|Policy Writing|Create and troubleshoot JSON policies|
+|Flexible Access|Design overlapping team permissions|
+|Startup Architecture|Build lightweight IAM models|
+|Enterprise Architecture|Design centralized identity and delegated access|
 |Policy Evaluation|Explain Allow, Deny, boundaries and organization restrictions|
-|Role Management|Create roles and trust policies|
-|STS|Assume roles and troubleshoot temporary credentials|
+|Role Management|Create trust and permission policies|
+|STS|Use temporary credentials|
 |PassRole|Secure workload role delegation|
-|Enterprise IAM|Design multi-account access|
-|Identity Center|Implement centralized workforce access|
-|CI/CD|Configure OIDC-based authentication|
+|Multi-Account|Design account boundaries|
+|Cross-Account|Configure secure role assumption|
+|Shared Services|Design resource-sharing permissions|
+|Identity Center|Configure centralized workforce access|
+|CI/CD|Configure OIDC authentication|
 |Workloads|Secure EC2, Lambda, ECS and EKS|
 |Infrastructure as Code|Manage IAM using Terraform|
 |Troubleshooting|Diagnose AccessDenied|
 |Security|Implement least privilege|
-|Interview|Explain and defend enterprise IAM architecture|
+|Interview|Explain and defend a production IAM architecture|
 
 ---
 
-## 🏆 THE MOST IMPORTANT MINDSET
+# THE MOST IMPORTANT MINDSET
 
-IAM is not about giving people access to AWS.
+AWS IAM is not about assigning one policy to one department.
 
-It is about designing a system where every human, application, pipeline and workload receives exactly the permissions required to perform its responsibility—and no more.
+It is about designing a flexible authorization system where:
 
-**That is the difference between knowing IAM commands and being able to engineer enterprise IAM as a DevOps or Platform Engineer.**
+- People can perform multiple responsibilities.
+- Teams can share approved capabilities.
+- Developers can test and deploy without unrestricted administration.
+- QA engineers can perform real testing and deployment activities.
+- DevOps engineers can manage infrastructure without automatically accessing every application secret.
+- SREs can troubleshoot production through controlled access.
+- Workloads receive their own identities.
+- Pipelines use temporary credentials.
+- AWS accounts remain isolated while sharing approved resources.
+- Central governance does not prevent teams from operating efficiently.
+- Elevated access is temporary, auditable and justified.
+
+**Centralize identity. Standardize guardrails. Reuse capabilities. Delegate workload ownership. Isolate production. Share resources deliberately. Audit everything.**
+
+That is the mindset required to engineer AWS IAM as a DevOps or Platform Engineer.
 
 ---
 
-<p align="center"> <b>☁️ AWS IAM | DEVOPS | PLATFORM ENGINEERING</b> <br> <i>Learn it. Build it. Break it safely. Troubleshoot it. Master it.</i> </p>
+<p align="center">
+
+**☁️ AWS IAM | DEVOPS | PLATFORM ENGINEERING**
+
+_Learn it. Build it. Test it. Break it safely. Troubleshoot it. Master it._
+
+</p>
